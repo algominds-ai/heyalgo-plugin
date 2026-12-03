@@ -1,6 +1,6 @@
-# HeyAlgo Plugin for Google Antigravity & Gemini CLI
+# HeyAlgo Plugin for Cursor, Google Antigravity & Gemini CLI
 
-Connect **HeyAlgo** (`https://heyalgo.ai`) directly to Google Antigravity (App, CLI, IDE, and Remote Agents) and Gemini CLI over the official Model Context Protocol (MCP) server (`https://app.heyalgo.ai/api/mcp`).
+Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Cursor / Grok Build**, **Google Antigravity** (App, CLI, IDE, and Remote Agents), and **Gemini CLI** over the official Model Context Protocol (MCP) server (`https://app.heyalgo.ai/api/mcp`).
 
 ## What's Included
 
@@ -13,6 +13,14 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to Google Antigravity (App, 
 - **Deliverability & Safety Guardrails (`rules/AGENTS.md`)**: Enforces plain-text link-free cold emails, DNC/opt-out compliance, and explicit user confirmation before launching live campaigns or billable purchases.
 
 ## Installation
+
+### Cursor / Grok Build
+
+Install from the **Cursor Marketplace** (`Customize -> Plugins`), or test locally by cloning into `~/.cursor/plugins/local/heyalgo`:
+
+```bash
+git clone https://github.com/algominds-ai/heyalgo-plugin ~/.cursor/plugins/local/heyalgo
+```
 
 ### Google Antigravity CLI / App
 

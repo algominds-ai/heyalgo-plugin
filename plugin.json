@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "version": "1.0.0",
-  "description": "Find in-market B2B buyers with live buying signals, launch multi-channel email and LinkedIn outreach campaigns, and triage replies directly inside your AI workspace.",
+  "version": "1.1.0",
+  "description": "Find in-market B2B buyers with live buying signals, run 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice outreach with a human-fast Reply Agent, and triage replies directly inside your AI workspace.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Find 20 Series A B2B buyers showing active hiring or funding signals and open the Buyer Signal Radar",
-    "Build a 3-step email and LinkedIn outreach sequence from my top buyer list and preview real personalization",
-    "Open my Master Inbox, triage positive replies, and draft booking responses"
+    "Build a 4-channel Email, LinkedIn, and Telnyx SMS outreach sequence with has_phone branching and preview real personalization",
+    "Open my Master Inbox, SMS Reply Agent threads, and AI Voice calls to triage replies and draft warm booking responses"
   ],
   "author": {
     "name": "Algominds",
@@ -24,8 +24,12 @@
     "gtm",
     "lead-generation",
     "buying-signals",
+    "omnichannel",
     "email",
     "linkedin",
+    "sms",
+    "ai-voice",
+    "reply-agent",
     "crm",
     "mcp",
     "mcp-apps"

@@ -1,7 +1,7 @@
 {
   "name": "heyalgo",
-  "version": "1.0.0",
-  "description": "Find in-market B2B buyers with live buying signals, build multi-channel email and LinkedIn campaigns, and triage replies in HeyAlgo.",
+  "version": "1.1.0",
+  "description": "Find in-market B2B buyers with live buying signals, run 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice campaigns with a human-fast Reply Agent, and triage replies in HeyAlgo.",
   "repository": "https://github.com/algominds-ai/heyalgo-plugin",
   "contextFileName": "rules/AGENTS.md",
   "mcpServers": {

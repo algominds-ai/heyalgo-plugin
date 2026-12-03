@@ -1,7 +1,7 @@
 {
   "name": "heyalgo",
-  "description": "Find in-market B2B buyers with live buying signals, launch multi-channel email and LinkedIn outreach campaigns, and triage replies directly inside Cursor.",
-  "version": "1.0.0",
+  "description": "Find in-market B2B buyers with live buying signals, run 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice outreach with a human-fast Reply Agent, and triage replies directly inside Cursor.",
+  "version": "1.1.0",
   "author": {
     "name": "Algominds",
     "email": "eddie@algominds.ai"
@@ -17,8 +17,12 @@
     "gtm",
     "lead-generation",
     "buying-signals",
+    "omnichannel",
     "email",
     "linkedin",
+    "sms",
+    "ai-voice",
+    "reply-agent",
     "crm",
     "mcp"
   ],

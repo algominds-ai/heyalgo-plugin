@@ -1,0 +1,12 @@
+{
+  "name": "heyalgo",
+  "version": "1.0.0",
+  "description": "Find in-market B2B buyers with live buying signals, build multi-channel email and LinkedIn campaigns, and triage replies in HeyAlgo.",
+  "repository": "https://github.com/algominds-ai/heyalgo-plugin",
+  "contextFileName": "rules/AGENTS.md",
+  "mcpServers": {
+    "heyalgo": {
+      "httpUrl": "https://app.heyalgo.ai/api/mcp"
+    }
+  }
+}

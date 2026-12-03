@@ -1,0 +1,28 @@
+{
+  "name": "heyalgo",
+  "description": "Find in-market B2B buyers with live buying signals, launch multi-channel email and LinkedIn outreach campaigns, and triage replies directly inside Cursor.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Algominds",
+    "email": "eddie@algominds.ai"
+  },
+  "homepage": "https://heyalgo.ai",
+  "repository": "https://github.com/algominds-ai/heyalgo-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "heyalgo",
+    "sales",
+    "outbound",
+    "gtm",
+    "lead-generation",
+    "buying-signals",
+    "email",
+    "linkedin",
+    "crm",
+    "mcp"
+  ],
+  "rules": "./.cursor-plugin/rules/heyalgo-guardrails.mdc",
+  "skills": "./skills",
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}

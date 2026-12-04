@@ -22,8 +22,8 @@ Follow this exact 10-beat self-serve workflow whenever a user connects HeyAlgo f
 
 ## Beat 1 — Silent Context Sync & Max 3 Discovery Questions (30s)
 
-1. **Pull workspace & channel state first (in parallel):**
-   - Call `list_workspaces`, `get_knowledge_base`, `get_member_profile`, `list_accounts`, `get_telephony_status`, and `list_lists`.
+1. **Pull workspace & channel state in 1 call:**
+   - Call `get_workspace_snapshot` first (replaces `list_workspaces`, `get_knowledge_base`, `get_member_profile`, `list_accounts`, `get_telephony_status`, `get_billing_status`, `list_lists`, and `list_sequences` in one round-trip, and renders the GTM Command HUD + Golden Lead quota). Only fall back to individual calls if the connected server predates `get_workspace_snapshot`.
    - Reuse everything already known from this conversation, memory, or local workspace files. If the user shared a company URL or domain and the knowledge base is thin, run one fast `web_search` on their domain first so you never ask obvious questions.
 2. **Ask only the missing questions from this 3-question max set** (skip any question already answered in context or KB):
    - **Dream buyer + hard pass:** *"Who is the exact type of company you wish you had 5 more of — and what one detail makes someone an instant pass (too small, already has an internal team or PEO, wrong tech stack, wrong geography)?"*
@@ -89,15 +89,20 @@ Present all 10 elements cleanly with zero filler and zero repetition:
      - **Terminal hosts (Claude Code CLI):** Terminal sessions cannot render `ui://` iframes inline. Pipe the Buyer Pack JSON straight into the bundled zero-dependency previewer (`python3 <skill_dir>/scripts/render_buyer_pack_preview.py --open`) so the full interactive 10/10 Dossier (PLI dial, 5-factor breakdown, Buying Chain, Pretzel, Gmail/Outlook, LinkedIn Chat, and Titanium iPhone SMS) pops open cleanly in the browser alongside your concise terminal summary.
      - **Antigravity inline Generative UI:** Pass `--inline --out <artifact_dir>/buyer_pack_preview.html` and embed `<agent-embed src="file:///<artifact_dir>/buyer_pack_preview.html"></agent-embed>`.
 9. **Example of the Accounts & Live Workspace Population (Eliminates Empty-State Shock):**
-   - Immediately save the Spotlight Buying Chain + 2–5 verified Runners-Up into a real HeyAlgo People list:
+   - Prefer `save_buyer_pack` (for full 10/10 Dossier + list + draft sequence) or `create_campaign_from_buyers` (1 atomic call that creates the list, upserts verified buyers, wires a review-mode omnichannel draft sequence, and runs pre-flight data linting).
+   - If building step-by-step:
      1. Call `create_list` (`kind: "people"`, columns: `["PLI Score", "Buying Signal", "The Way In", "Cracked Lead Magnet", "Personalized Opener", "Phone", "Source URL"]`).
      2. Call `add_leads_to_list` with all verified contacts (passing custom values via `cells`; if the client schema predates `cells`, call `set_list_cell` with the returned column IDs and row IDs).
-     3. Enrich missing work emails via `enrich_email({ recordId })`.
-     4. Call `get_list_rows` immediately so **HeyAlgo's interactive Buyer Signal Radar & Accounts Table** renders inline!
+     3. Enrich missing work emails via `enrich_email({ recordId })`. On a free workspace, offer `unlock_golden_lead({ recordId })` to reveal up to **3 free verified unmasked emails** right inside the Spotlight Cards UI!
+     4. Call `get_list_rows` immediately so **HeyAlgo's Obsidian Spotlight Cards (for 1-5 leads) or Buyer Signal Radar (for 6+ leads)** renders inline!
    - Build the matching draft sequence in `review` mode so the user's dashboard already looks alive:
-     1. Call `create_sequence` attached to the new list.
+     1. Call `create_sequence` attached to the new list (or use `create_campaign_from_buyers`).
      2. Call `add_sequence_step` using ONLY display-name variables from `get_list_rows.templateVariables` (`{{First name}}`, `{{Company}}`, `{{Buying Signal}}`, `{{Personalized Opener}}`), blank `linkedin_invite` (`config: {}`), and a `condition` (`check: "has_phone"`) branch for SMS if a compliant Telnyx line is active.
-     3. Call `get_sequence` to verify zero `issues` and render the **Outreach Flow Blueprint** inline.
+     3. Call `get_sequence` to verify zero `issues`, `warnings`, and `dataHealth` gaps, and render the **Outreach Flow Blueprint** inline.
+   - **Zero-Risk Live Magic Moments (Offer Immediately):**
+     - Call `simulate_buyer_reply` (`sms`, `email`, or `linkedin`) to preview a full multi-turn Reply Agent booking thread inside native Titanium iPhone, Gmail/Outlook, or LinkedIn Chat frames with zero external sends.
+     - Offer `send_self_test` to send a real plain-text cold email straight to the user's own inbox so they verify formatting and deliverability firsthand.
+     - Offer `create_signal_watch` to monitor their ICP every weekday/week for fresh `<45d` buying signals in review mode.
    - If running inside a host that supports inline interactive HTML artifacts (such as Antigravity Generative UI or Claude Artifacts), optionally render a crisp interactive **10/10 Buyer Pack & Pretzel Card** alongside the live HeyAlgo Buyer Signal Radar.
 10. **What Else We Surfaced Today:** List the 2–5 saved Runners-Up with their PLI score, dated trigger, and why each cleared the bar.
 

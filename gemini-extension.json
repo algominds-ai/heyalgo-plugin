@@ -1,6 +1,6 @@
 {
   "name": "heyalgo",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Find your 10/10 in-market B2B buyer with 5-factor PLI scoring, build a sendable lead magnet and 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice campaigns with a human-fast Reply Agent in HeyAlgo.",
   "repository": "https://github.com/algominds-ai/heyalgo-plugin",
   "contextFileName": "rules/AGENTS.md",

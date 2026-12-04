@@ -6,7 +6,8 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Cursor / Grok Build**, 
 
 - **Hosted Remote MCP Server (`https://app.heyalgo.ai/api/mcp`)**: Streamable HTTP with OAuth 2.1 + PKCE (`S256`) and RFC 7591 Dynamic Client Registration — no manual API keys required.
 - **Interactive 4-Channel MCP Apps (`ui://` views)**: Renders HeyAlgo's live **Buyer Signal Radar**, **Orbital Buyer Lists Universe**, **4-Channel Outreach Flow Blueprint & 30-Day Pipeline Simulator** (Email, LinkedIn, Telnyx SMS, and AI Voice), **Master Inbox Signal Pulse** (with 1-click redacted Win Proof Card export), and **GTM Command HUD** directly inside MCP Apps-capable hosts like Antigravity App.
-- **4 Guided Omnichannel GTM Skills**:
+- **5 Guided Omnichannel GTM Skills**:
+  - `/first-buyer-pack` — Run the full self-serve discovery-to-launch experience: 3-question ICP discovery, `<45-day` live signal hunt, honest 5-factor PLI (`>=90/100`) + transparent rejected candidates, named 3-person Buying Chain, sendable 1-page Cracked Lead Magnet ("Pretzel"), zero-link multi-channel copy, live list + draft sequence creation, 1-to-10 live recalibration, and spoken-ACV ROI checkout.
   - `/find-buyers` — Research in-market buyers with dated buying signals (`web_search` + managed research catalog), save and enrich email, LinkedIn, and phone channels, and open the Buyer Signal Radar.
   - `/build-campaign` — Build a 4-channel Email + LinkedIn + Telnyx SMS (`has_phone` branching) + AI Voice sequence with human-fast Reply Agent settings, pre-flight issue/warning checks, and pipeline modeling.
   - `/triage-inbox` — Triage unified Email, LinkedIn, SMS, and AI Voice replies, classify sentiment, tune the human-fast SMS Reply Agent, and save warm booking or objection-handling drafts.
@@ -48,6 +49,7 @@ HeyAlgo uses browser-based OAuth 2.1 with PKCE and Dynamic Client Registration. 
 
 ## Example Prompts
 
+- *"Run discovery on my business, find my single best 90+ PLI buyer with proof, build a sendable lead magnet and 3-channel copy, and save them to HeyAlgo"*
 - *"Find 20 Series A B2B buyers showing active hiring or funding signals and open the Buyer Signal Radar"*
 - *"Build a 4-channel Email, LinkedIn, and SMS outreach sequence with has_phone branching and preview real personalization"*
 - *"Open my Master Inbox and SMS reply threads, triage positive replies, and draft warm booking responses"*

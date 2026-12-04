@@ -2,10 +2,11 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "version": "1.1.0",
-  "description": "Find in-market B2B buyers with live buying signals, run 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice outreach with a human-fast Reply Agent, and triage replies directly inside your AI workspace.",
+  "version": "1.2.0",
+  "description": "Find your 10/10 in-market B2B buyer with 5-factor PLI scoring, build a sendable lead magnet and zero-link omnichannel campaign across Email, LinkedIn, Telnyx SMS, and AI Voice, and triage replies directly inside your AI workspace.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
+    "Run discovery on my business, find my single best 90+ PLI buyer with proof, build a sendable lead magnet and 3-channel copy, and save them to HeyAlgo",
     "Find 20 Series A B2B buyers showing active hiring or funding signals and open the Buyer Signal Radar",
     "Build a 4-channel Email, LinkedIn, and Telnyx SMS outreach sequence with has_phone branching and preview real personalization",
     "Open my Master Inbox, SMS Reply Agent threads, and AI Voice calls to triage replies and draft warm booking responses"

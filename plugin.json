@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Find your 10/10 in-market B2B buyer with 5-factor PLI scoring, build a sendable lead magnet and zero-link omnichannel campaign across Email, LinkedIn, Telnyx SMS, and AI Voice, and triage replies directly inside your AI workspace.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

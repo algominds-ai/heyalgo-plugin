@@ -15,6 +15,13 @@ def esc(val):
     return html.escape(str(val or ""), quote=True)
 
 
+def clean_copy(val):
+    s = str(val or "").strip()
+    for ch in ("—", "–", "‒", "―"):
+        s = s.replace(f" {ch} ", ", ").replace(ch, ", ")
+    return re.sub(r"[ \t]{2,}", " ", s)
+
+
 def safe_url(val):
     s = str(val or "").strip()
     if re.match(r"^(?:www\.)?linkedin\.com/", s, re.I):
@@ -150,11 +157,11 @@ def render_html(data, inline_mode=False):
         for pt in (magnet.get("deliverableParts") or [])
     )
 
-    e_subj = str(outreach.get("emailSubject") or f"Quick note on {b_co}")
-    e_body = str(outreach.get("emailBody") or "")
-    li_m1 = str(outreach.get("linkedinMessage1") or "")
-    li_in = str(outreach.get("linkedinInmail") or li_m1)
-    sms_open = str(outreach.get("smsOpener") or "")
+    e_subj = clean_copy(outreach.get("emailSubject") or f"Quick note on {b_co}")
+    e_body = clean_copy(outreach.get("emailBody") or "")
+    li_m1 = clean_copy(outreach.get("linkedinMessage1") or "")
+    li_in = clean_copy(outreach.get("linkedinInmail") or li_m1)
+    sms_open = clean_copy(outreach.get("smsOpener") or "")
     sms_turns = parse_sms_turns(outreach.get("smsReplyPreview"), t_name, p_name)
 
     sms_bubbles = []
@@ -162,7 +169,7 @@ def render_html(data, inline_mode=False):
         if kind == "incoming":
             sms_bubbles.append(f'<div class="sms-in">{esc(text)}</div>')
         elif kind == "outgoing":
-            sms_bubbles.append(f'<div class="sms-out">{esc(text)}</div>')
+            sms_bubbles.append(f'<div class="sms-out">{esc(clean_copy(text))}</div>')
         else:
             sms_bubbles.append(f'<div class="sms-note">{esc(text)}</div>')
     has_out_reply = any(k == "outgoing" for k, _ in sms_turns)
@@ -249,8 +256,8 @@ def render_html(data, inline_mode=False):
 </head>
 <body>
 <section class="stage">
-  <div class="row-btw" style="align-items:flex-start">
-    <div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:nowrap">
+    <div style="flex:1;min-width:0">
       <div class="kicker">10/10 SPOTLIGHT BUYER · {esc(p_name)}</div>
       <h1>{esc(b_co)}</h1>
       <div class="sub">{esc(b_desc)}{f" · {esc(b_loc)}" if b_loc else ""}{f" · {esc(b_size)}" if b_size else ""}</div>

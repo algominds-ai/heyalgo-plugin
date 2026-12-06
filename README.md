@@ -4,7 +4,7 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Cursor / Grok Build**, 
 
 ## What's Included
 
-- **Hosted Remote MCP Server (`https://app.heyalgo.ai/api/mcp`)**: Streamable HTTP with OAuth 2.1 + PKCE (`S256`), RFC 7591 Dynamic Client Registration, scoped toolset profiles (`?profile=core|agency|full`), readable `heyalgo://` workspace resources (`heyalgo://workspace/brief`, `heyalgo://inbox/needs-reply`, `heyalgo://sequences/drafts`), composite fast-path tools (`get_workspace_snapshot`, `create_campaign_from_buyers`), 3 free Golden Lead unlocks (`unlock_golden_lead`), owner-only `send_self_test`, zero-send `simulate_buyer_reply`, and recurring `create_signal_watch`.
+- **Hosted Remote MCP Server (`https://app.heyalgo.ai/api/mcp`)**: Streamable HTTP with OAuth 2.1 + PKCE (`S256`), RFC 7591 Dynamic Client Registration, scoped toolset profiles (`?profile=core|research|outreach|agency|full`), Gmail read-only (`canSend`/`readOnly`/`reconnectUrl`) diagnostics, live billing & trial promo discovery (`get_billing_status`), and built-in MCP prompts including `run_10of10_sales_demo`. Optional `1.1` composite tools (`get_workspace_snapshot`, `create_campaign_from_buyers`, `unlock_golden_lead`, `send_self_test`, `simulate_buyer_reply`, `create_signal_watch`) activate automatically when exposed by the server.
 - **Interactive 4-Channel MCP Apps (`ui://` views)**: Renders HeyAlgo's **Obsidian Spotlight Cards** (1-5 buyers with 1-click Golden Email unlock) & **Buyer Signal Radar**, **10/10 Buyer Dossier**, **4-Channel Outreach Flow Blueprint & Pipeline Simulator**, **Master Inbox with native Gmail/Outlook, LinkedIn Chat & Titanium iPhone SMS frames** (including zero-send Reply Agent sandbox & Win Proof Card PNG export), and **GTM Command HUD** directly inside MCP Apps-capable hosts like Antigravity App and Claude.
 - **5 Guided Omnichannel GTM Skills**:
   - `/first-buyer-pack` — Run the full self-serve discovery-to-launch experience: 3-question ICP discovery, `<45-day` live signal hunt, honest 5-factor PLI (`>=90/100`) + transparent rejected candidates, named 3-person Buying Chain, sendable 1-page Cracked Lead Magnet ("Pretzel"), zero-link multi-channel copy, live list + draft sequence creation, 1-to-10 live recalibration, and spoken-ACV ROI checkout.
@@ -59,5 +59,6 @@ HeyAlgo uses browser-based OAuth 2.1 with PKCE and Dynamic Client Registration. 
 
 - Website: https://heyalgo.ai
 - App: https://app.heyalgo.ai
+- Algo University & OAuth Guides: https://heyalgo.ai/university
 - Authentication Docs: https://heyalgo.ai/auth.md
 - Support: support@heyalgo.ai

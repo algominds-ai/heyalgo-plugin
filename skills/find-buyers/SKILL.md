@@ -26,5 +26,6 @@ Follow this workflow when sourcing qualified omnichannel buyers through the HeyA
 4. **Save and enrich prospects**:
    - Save verified leads with `add_leads_to_list` (include `firstName`/`lastName` or `fullName`, `title`, `companyName`, `companyDomain`, `email`, `linkedinUrl`, and custom `cells` keyed by column name when supported; if your client schema predates `cells`, populate custom columns via `set_list_cell` using the `c_*` column IDs returned by `create_list` and `rowIds` returned by `add_leads_to_list`).
    - Enrich missing work emails via `enrich_email` (pass `recordId` when saved to a list, or `name` + `domain` / `linkedinUrl`) using active workspace enrichment providers such as BetterContact (`get_enrichment_settings`) or Monid/TREG catalog tools (never direct Findymail).
-5. **Verify channels and render the Buyer Signal Radar**:
+5. **Verify channels, calibrate 1-to-10, and render the Buyer Signal Radar**:
    - Finish by calling `get_list_rows` on the list so you verify `columns`, `templateVariables`, `record.email`, `record.phone`, and `onDnc`, and render the interactive **Buyer Signal Radar** inline (note: on free plans `emailsMasked: true` masks raw contact values until a paid plan is active).
+   - When calibrating a new ICP or starting a campaign, present your strongest single buyer first and ask: *"What is this buyer out of 10, and what would make it a 10/10?"* Persist tweaks with `update_knowledge_base` and only scale to 20–25 buyers once the user rates the lead 9–10/10.

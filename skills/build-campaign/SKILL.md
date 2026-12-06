@@ -12,8 +12,9 @@ description: >-
 
 Follow this workflow when designing, editing, reviewing, or launching an outreach sequence:
 
-1. **Inspect channels, Reply Agent, and audience list**:
+1. **Inspect channels, Gmail send readiness, Reply Agent, and audience list**:
    - Call `list_accounts` (connected Gmail, Outlook, LinkedIn accounts), `get_telephony_status` (active Telnyx SMS/voice lines and compliance state), and `get_sms_reply_agent` (human-fast SMS booking automation).
+   - Check `canSend` and `readOnly` on every Gmail sender in `list_accounts`: if Gmail is connected read-only (`readOnly: true` / `canSend: false`), share its `reconnectUrl` or call `get_connect_account_link(provider: "gmail")` so the user grants `gmail.send` before launching email steps (and share `https://heyalgo.ai/university/certifications#fix-google-calendar-oauth` if Google OAuth prompts stall).
    - Call `list_lists` if no list ID was provided, then call `get_list_rows` to inspect exact `templateVariables`, custom columns, and whether leads have emails, LinkedIn URLs, and reachable `record.phone` values.
 2. **Draft the omnichannel sequence**:
    - Call `create_sequence` attached to the People list (optionally pass `timezone`).

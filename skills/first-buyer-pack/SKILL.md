@@ -22,8 +22,9 @@ Follow this exact 10-beat self-serve workflow whenever a user connects HeyAlgo f
 
 ## Beat 1 — Silent Context Sync & Max 3 Discovery Questions (30s)
 
-1. **Pull workspace & channel state in 1 call:**
-   - Call `get_workspace_snapshot` first (replaces `list_workspaces`, `get_knowledge_base`, `get_member_profile`, `list_accounts`, `get_telephony_status`, `get_billing_status`, `list_lists`, and `list_sequences` in one round-trip, and renders the GTM Command HUD + Golden Lead quota). Only fall back to individual calls if the connected server predates `get_workspace_snapshot`.
+1. **Pull workspace & channel state (live 1.0.0 safe):**
+   - Call `list_workspaces`, `get_knowledge_base`, `get_member_profile`, `list_accounts`, `get_telephony_status`, and `get_billing_status` first (or call `get_workspace_snapshot` in 1 round-trip when present in `tools/list`).
+   - Check `canSend` and `readOnly` on every Gmail account returned by `list_accounts`: if Gmail is connected read-only (`readOnly: true` / `canSend: false`), surface `reconnectUrl` (or call `get_connect_account_link(provider: "gmail")`) so the user upgrades `gmail.send` before launching email outreach, and link `https://heyalgo.ai/university/certifications#fix-google-calendar-oauth` if Google OAuth prompts stall.
    - Reuse everything already known from this conversation, memory, or local workspace files. If the user shared a company URL or domain and the knowledge base is thin, run one fast `web_search` on their domain first so you never ask obvious questions.
 2. **Ask only the missing questions from this 3-question max set** (skip any question already answered in context or KB):
    - **Dream buyer + hard pass:** *"Who is the exact type of company you wish you had 5 more of — and what one detail makes someone an instant pass (too small, already has an internal team or PEO, wrong tech stack, wrong geography)?"*
@@ -89,20 +90,20 @@ Present all 10 elements cleanly with zero filler and zero repetition:
      - **Terminal hosts (Claude Code CLI):** Terminal sessions cannot render `ui://` iframes inline. Pipe the Buyer Pack JSON straight into the bundled zero-dependency previewer (`python3 <skill_dir>/scripts/render_buyer_pack_preview.py --open`) so the full interactive 10/10 Dossier (PLI dial, 5-factor breakdown, Buying Chain, Pretzel, Gmail/Outlook, LinkedIn Chat, and Titanium iPhone SMS) pops open cleanly in the browser alongside your concise terminal summary.
      - **Antigravity inline Generative UI:** Pass `--inline --out <artifact_dir>/buyer_pack_preview.html` and embed `<agent-embed src="file:///<artifact_dir>/buyer_pack_preview.html"></agent-embed>`.
 9. **Example of the Accounts & Live Workspace Population (Eliminates Empty-State Shock):**
-   - Prefer `save_buyer_pack` (for full 10/10 Dossier + list + draft sequence) or `create_campaign_from_buyers` (1 atomic call that creates the list, upserts verified buyers, wires a review-mode omnichannel draft sequence, and runs pre-flight data linting).
-   - If building step-by-step:
+   - Build the live list and review-mode draft sequence immediately so the user's dashboard already looks alive (if `save_buyer_pack` or `create_campaign_from_buyers` is present in `tools/list`, you can execute list + sequence creation in a single atomic call; otherwise use the standard live `1.0.0` steps below):
      1. Call `create_list` (`kind: "people"`, columns: `["PLI Score", "Buying Signal", "The Way In", "Cracked Lead Magnet", "Personalized Opener", "Phone", "Source URL"]`).
      2. Call `add_leads_to_list` with all verified contacts (passing custom values via `cells`; if the client schema predates `cells`, call `set_list_cell` with the returned column IDs and row IDs).
-     3. Enrich missing work emails via `enrich_email({ recordId })`. On a free workspace, offer `unlock_golden_lead({ recordId })` to reveal up to **3 free verified unmasked emails** right inside the Spotlight Cards UI!
+     3. Enrich missing work emails via `enrich_email({ recordId })`. If `unlock_golden_lead` is present in `tools/list` on a free workspace, offer it to reveal up to **3 free verified unmasked emails**.
      4. Call `get_list_rows` immediately so **HeyAlgo's Obsidian Spotlight Cards (for 1-5 leads) or Buyer Signal Radar (for 6+ leads)** renders inline!
-   - Build the matching draft sequence in `review` mode so the user's dashboard already looks alive:
-     1. Call `create_sequence` attached to the new list (or use `create_campaign_from_buyers`).
+   - Build the matching draft sequence in `review` mode:
+     1. Call `create_sequence` attached to the new list.
      2. Call `add_sequence_step` using ONLY display-name variables from `get_list_rows.templateVariables` (`{{First name}}`, `{{Company}}`, `{{Buying Signal}}`, `{{Personalized Opener}}`), blank `linkedin_invite` (`config: {}`), and a `condition` (`check: "has_phone"`) branch for SMS if a compliant Telnyx line is active.
-     3. Call `get_sequence` to verify zero `issues`, `warnings`, and `dataHealth` gaps, and render the **Outreach Flow Blueprint** inline.
-   - **Zero-Risk Live Magic Moments (Offer Immediately):**
-     - Call `simulate_buyer_reply` (`sms`, `email`, or `linkedin`) to preview a full multi-turn Reply Agent booking thread inside native Titanium iPhone, Gmail/Outlook, or LinkedIn Chat frames with zero external sends.
-     - Offer `send_self_test` to send a real plain-text cold email straight to the user's own inbox so they verify formatting and deliverability firsthand.
-     - Offer `create_signal_watch` to monitor their ICP every weekday/week for fresh `<45d` buying signals in review mode.
+     3. Call `update_sequence_settings` to wire connected senders (verifying `canSend: true`) and `reviewMode: "every_message"`.
+     4. Call `get_sequence` to verify zero `issues`, `warnings`, and `dataHealth` gaps, and render the **Outreach Flow Blueprint** inline.
+   - **Optional Zero-Risk Live Sandbox Tools (When Present in `tools/list`):**
+     - `simulate_buyer_reply` (`sms`, `email`, or `linkedin`) to preview a multi-turn Reply Agent booking thread with zero external sends.
+     - `send_self_test` to send a plain-text cold email strictly to the user's own inbox to verify formatting and deliverability firsthand.
+     - `create_signal_watch` to monitor their ICP every weekday/week for fresh `<45d` buying signals in review mode.
    - If running inside a host that supports inline interactive HTML artifacts (such as Antigravity Generative UI or Claude Artifacts), optionally render a crisp interactive **10/10 Buyer Pack & Pretzel Card** alongside the live HeyAlgo Buyer Signal Radar.
 10. **What Else We Surfaced Today:** List the 2–5 saved Runners-Up with their PLI score, dated trigger, and why each cleared the bar.
 
@@ -118,7 +119,7 @@ Present all 10 elements cleanly with zero filler and zero repetition:
 3. **When they say "get it", "launch", or "unlock":**
    - **Spoken-ACV ROI Math:** Anchor to their own low-end deal value (e.g., *"At your \$85,000 deal value, 1 closed deal pays for 425 months of HeyAlgo (\$200/mo — the same seat cost as Claude Max or ChatGPT Pro)."*).
    - **Check Billing & Launch Smoothly:**
-     - Call `get_billing_status`.
-     - If `canLaunch` is `false`, call `create_subscription_checkout_link`, present the checkout URL clearly (`\$200/mo` Growth / `\$500/mo` Pro), and poll `get_billing_status` every 5 seconds until `canLaunch` is `true`.
-     - Once active, re-read `get_list_rows` to reveal unmasked emails, offer to expand the list to 20–25 matching buyers, verify connected sender accounts (`list_accounts` / `get_telephony_status`), and ask explicit confirmation before calling `set_sequence_status(action: "publish")`.
+     - Call `get_billing_status` to inspect active plans, any `closerPlan` (such as `$750/mo` 300K credits), and any active `trialPromos` returned by the server.
+     - If `canLaunch` is `false`, call `create_subscription_checkout_link`, present the checkout URL clearly (noting any active trial promo returned by `get_billing_status`), and poll `get_billing_status` every 5 seconds until `canLaunch` is `true`.
+     - Once active, re-read `get_list_rows` to reveal unmasked emails, offer to expand the list to 20–25 matching buyers, verify connected sender accounts (`list_accounts` checking `canSend: true` / `get_telephony_status`), and ask explicit confirmation before calling `set_sequence_status(action: "publish")`.
    - **Zero-Time Escalation (Only If Asked):** If the user explicitly says they lack bandwidth to review drafts or run outreach themselves, briefly mention Algominds' optional Done-For-You path without interrupting self-serve setup.

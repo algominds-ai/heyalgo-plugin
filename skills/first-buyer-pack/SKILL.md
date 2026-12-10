@@ -42,7 +42,7 @@ Follow this exact 10-beat self-serve workflow whenever a user connects HeyAlgo f
 
 1. **Search fresh public triggers (`<45 days`):**
    - Run 2–3 parallel `web_search` calls with `startPublishedDate` formatted as `YYYY-MM-DD` (within the last 45 days; never rely on stale 6-month triggers when fresher signals exist).
-   - Where deeper company financials, registries, tech stack, or funding records strengthen proof, call `discover_monid_tools` with short keywords (e.g. `"company funding"`, `"tech stack"`, `"job postings"`) and execute ready tools via `run_catalog_tool`.
+   - Only where deeper company financials, corporate registries, tech stack, or funding records strengthen proof on a shortlisted finalist beyond `web_search`, call `discover_monid_tools` with short keywords (e.g. `"website technologies"`, `"company funding"`, `"corporate registry"`) and execute targeted `free`/`low` `costTier` tools via `run_catalog_tool` (avoid bulk `medium`/`high` catalog loops).
    - Check `list_dnc` if targeting a sensitive territory so restricted domains/contacts are excluded upfront.
 2. **Score 3–5 real candidates using the Honest 5-Part PLI Rubric:**
    - Every factor is scored `0` to `20`, and `pliScore` MUST equal the exact arithmetic sum of all five scores (`Urgency + Money + Authority + Fit + Reachability === pliScore`). Never pad or fabricate evidence.

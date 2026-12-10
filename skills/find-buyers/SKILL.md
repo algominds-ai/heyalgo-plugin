@@ -18,7 +18,7 @@ Follow this workflow when sourcing qualified omnichannel buyers through the HeyA
    - Check `list_dnc` if targeting a sensitive territory or client account list.
 2. **Discover real dated buying signals (<45 days)**:
    - Use `web_search` (pass `startPublishedDate` as `YYYY-MM-DD` within the last 45 days and `userLocation` when helpful) to find real companies and decision-makers showing recent, verifiable buying signals (funding rounds, executive hires, open sales/engineering roles, launches, or expansion news).
-   - For deeper company funding, tech stack, registry, or phone validation data, call `discover_monid_tools` with short keywords (for example `"company funding"` or `"tech stack"`) and execute ready tools via `run_catalog_tool`.
+   - Only on shortlisted accounts where deeper company funding, tech stack, or corporate registry data strengthens proof beyond `web_search`, call `discover_monid_tools` with short keywords (for example `"website technologies"`, `"company funding"`, or `"corporate registry"`) and run targeted `free`/`low` `costTier` lookups via `run_catalog_tool` (never run paid catalog tools in bulk across unshortlisted leads).
    - Score top accounts honestly on the 5-factor PLI rubric (Urgency, Money, Authority, Fit, Reachability — each `/20`, exact sum `=== PLI`) and note 1–2 rejected candidates transparently when calibrating a new ICP.
 3. **Create a structured omnichannel list**:
    - Call `create_list` with a clear cohort name (`kind: "people"`) and custom columns up front: `["PLI Score", "Phone", "Buying Signal", "The Way In", "Personalized Opener", "Source URL"]` (plus any vertical-specific column like `"Role"` or `"Cracked Lead Magnet"`).

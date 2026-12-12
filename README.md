@@ -43,6 +43,46 @@ agy plugin install heyalgo@antigravity-plugins-partners
 gemini extensions install https://github.com/algominds-ai/heyalgo-plugin
 ```
 
+### Cline, VS Code, Windsurf, Claude Code & Any Remote MCP Client
+
+HeyAlgo is a hosted **Streamable HTTP** remote MCP server (no local build or static API key required). See [`llms-install.md`](./llms-install.md) for agent-assisted 1-click setup.
+
+**Cline (`cline_mcp_settings.json`):**
+
+```json
+{
+  "mcpServers": {
+    "heyalgo": {
+      "url": "https://app.heyalgo.ai/api/mcp?profile=core",
+      "type": "streamableHttp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
+
+**VS Code / GitHub Copilot (`.vscode/mcp.json`):**
+
+```json
+{
+  "servers": {
+    "heyalgo": {
+      "type": "http",
+      "url": "https://app.heyalgo.ai/api/mcp?profile=core"
+    }
+  }
+}
+```
+
+**Claude Code CLI:**
+
+```bash
+claude mcp add --transport http heyalgo https://app.heyalgo.ai/api/mcp?profile=core
+```
+
+*(Use `https://app.heyalgo.ai/api/mcp` without `?profile=core` if you want the full 140+ tool catalog including agency white-label and telephony compliance tools.)*
+
 ## Authentication
 
 HeyAlgo uses browser-based OAuth 2.1 with PKCE and Dynamic Client Registration. After installing the plugin, invoke any HeyAlgo prompt and complete sign-in in your browser using your HeyAlgo account (`https://app.heyalgo.ai`).

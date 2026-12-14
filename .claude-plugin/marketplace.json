@@ -1,0 +1,22 @@
+{
+  "name": "heyalgo",
+  "owner": {
+    "name": "Algominds",
+    "email": "eddie@algominds.ai",
+    "url": "https://heyalgo.ai"
+  },
+  "metadata": {
+    "description": "Official HeyAlgo Claude Code plugin marketplace for hosted B2B buyer research, omnichannel outbound campaigns, and Master Inbox triage.",
+    "version": "1.4.0"
+  },
+  "plugins": [
+    {
+      "name": "heyalgo",
+      "source": "./",
+      "description": "Hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) with browser OAuth 2.1, 5 guided GTM skills, and deliverability/TCPA guardrails.",
+      "version": "1.4.0",
+      "category": "productivity",
+      "homepage": "https://heyalgo.ai/mcp"
+    }
+  ]
+}

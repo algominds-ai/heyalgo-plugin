@@ -1,0 +1,52 @@
+{
+  "name": "heyalgo",
+  "version": "1.5.0",
+  "description": "Hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) with 1-click OAuth 2.1, dated buying-signal buyer research, verified email enrichment, approval-gated Email/LinkedIn/Telnyx SMS/AI Voice outreach, and Master Inbox reply triage.",
+  "author": {
+    "name": "Algominds",
+    "email": "eddie@algominds.ai",
+    "url": "https://heyalgo.ai"
+  },
+  "homepage": "https://heyalgo.ai/mcp",
+  "repository": "https://github.com/algominds-ai/heyalgo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "heyalgo",
+    "sales",
+    "outbound",
+    "gtm",
+    "lead-generation",
+    "buying-signals",
+    "email",
+    "linkedin",
+    "sms",
+    "ai-voice",
+    "crm",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HeyAlgo",
+    "shortDescription": "B2B buyer discovery, outbound sequences, and Master Inbox",
+    "longDescription": "Connects Codex to the official hosted HeyAlgo MCP server (130+ tools) over Streamable HTTP with browser OAuth 2.1 + PKCE. Research in-market B2B buyers with dated buying signals, enrich verified work emails, draft approval-gated Email, LinkedIn, Telnyx SMS, and AI Voice sequences, and triage replies in one Master Inbox. No static API key is stored in the plugin.",
+    "developerName": "Algominds",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://heyalgo.ai",
+    "supportURL": "https://heyalgo.ai/mcp",
+    "privacyPolicyURL": "https://heyalgo.ai/privacy",
+    "termsOfServiceURL": "https://heyalgo.ai/terms",
+    "defaultPrompt": [
+      "Run discovery on my business and find my single best 90+ PLI buyer with a dated buying signal.",
+      "Build a 4-channel Email, LinkedIn, and Telnyx SMS draft sequence with has_phone branching.",
+      "Open my Master Inbox to triage positive replies and draft warm booking responses."
+    ],
+    "brandColor": "#C6FF00",
+    "composerIcon": "./assets/logo-400.png",
+    "logo": "./assets/logo-400.png"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "heyalgo",
+  "owner": {
+    "name": "Algominds",
+    "url": "https://heyalgo.ai"
+  },
+  "metadata": {
+    "description": "Official HeyAlgo plugin: hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) for Grok."
+  },
+  "plugins": [
+    {
+      "name": "heyalgo",
+      "source": "./",
+      "description": "Hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) with 1-click OAuth 2.1, dated buying-signal buyer research, verified email enrichment, approval-gated Email/LinkedIn/Telnyx SMS/AI Voice outreach, and Master Inbox reply triage.",
+      "version": "1.5.0",
+      "homepage": "https://heyalgo.ai/mcp",
+      "category": "productivity"
+    }
+  ]
+}

@@ -2,14 +2,14 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "version": "1.5.1",
-  "description": "Hosted B2B account research and sales workspace MCP server (ai.heyalgo/mcp) with OAuth 2.1 + PKCE. Research public buying signals, enrich business emails, draft outreach sequences in paused review mode with DNC suppression and recipient permission checks, and triage replies in one Master Inbox.",
+  "version": "1.5.2",
+  "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) over OAuth 2.1 + PKCE. Tools can research public buying signals, enrich work emails (public/customer/B2B enrichment sources; opt-out via eddie@algominds.ai), draft lists and sequences, and, when explicitly confirmed, publish/send outreach, delete records, create checkout/purchase actions, or change workspace access.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Run discovery on my business, find my single best 90+ PLI buyer with proof, build a sendable lead magnet and 3-channel copy, and save them to HeyAlgo",
-    "Find 20 Series A B2B buyers showing active hiring or funding signals and open the Buyer Signal Radar",
-    "Build a 4-channel Email, LinkedIn, and Telnyx SMS outreach sequence with has_phone branching and preview real personalization",
-    "Open my Master Inbox, SMS Reply Agent threads, and AI Voice calls to triage replies and draft warm booking responses"
+    "Research one in-market B2B buyer with a dated public trigger from the last 45 days and show me the proof in chat before saving anything",
+    "Find up to 10 Series A B2B buyers showing active hiring or funding signals and show them for my review before saving",
+    "Draft a plain-text cold email sequence with an opt-out footer in review mode and show me get_sequence without publishing",
+    "Open my Master Inbox to classify unread replies, suppress any opt-outs via DNC, and save reply drafts for my review"
   ],
   "author": {
     "name": "Algominds",

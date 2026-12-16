@@ -1,7 +1,7 @@
 {
   "name": "heyalgo",
-  "version": "1.5.0",
-  "description": "Hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) with 1-click OAuth 2.1, 5-factor buyer PLI scoring, approval-gated Email/LinkedIn/Telnyx SMS/AI Voice outreach, and Master Inbox reply triage.",
+  "version": "1.5.1",
+  "description": "Hosted B2B account research and sales workspace MCP server (ai.heyalgo/mcp) with browser OAuth 2.1 + PKCE. Research public buying signals, enrich business emails, draft sequences in paused review mode with DNC suppression and permission checks, and triage replies in one Master Inbox.",
   "author": {
     "name": "Algominds",
     "email": "eddie@algominds.ai",

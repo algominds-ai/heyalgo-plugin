@@ -1,8 +1,8 @@
 {
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "description": "Find your 10/10 in-market B2B buyer with 5-factor PLI scoring, build a sendable lead magnet and 4-channel Email, LinkedIn, Telnyx SMS, and AI Voice outreach with a human-fast Reply Agent directly inside Cursor.",
-  "version": "1.5.0",
+  "description": "B2B account research and sales workspace MCP server (ai.heyalgo/mcp) for Cursor. Research public buying signals, enrich business emails, draft sequences in paused review mode with DNC suppression and recipient permission checks, and triage replies in one Master Inbox.",
+  "version": "1.5.1",
   "author": {
     "name": "Algominds",
     "email": "eddie@algominds.ai"

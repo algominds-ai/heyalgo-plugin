@@ -113,9 +113,13 @@ HeyAlgo is a hosted **Streamable HTTP** remote MCP server (no local build or sta
 
 *(Use `https://app.heyalgo.ai/api/mcp` without `?profile=core` if you want the full 140+ tool catalog including agency white-label and telephony compliance tools.)*
 
-## Authentication
+## Authentication & Compliance Safeguards
 
 HeyAlgo uses browser-based OAuth 2.1 with PKCE (`S256`) and RFC 7591 Dynamic Client Registration. After installing, invoke any HeyAlgo tool or prompt and complete sign-in in your browser using your HeyAlgo account (`https://app.heyalgo.ai`).
+
+- **Human approval by default:** Draft sequences stay paused in review mode and require explicit user confirmation before launching.
+- **Suppression & recipient permission:** Enforces server-side Do-Not-Contact suppression, opt-out handling, and recorded prior recipient consent checks before commercial Gmail sends ([Privacy Policy §26.7](https://heyalgo.ai/privacy)).
+- **Data scope & telemetry:** Designed strictly for B2B account research and sales workflows (not intended for personal health or special-category data per [Privacy Policy §6.9](https://heyalgo.ai/privacy)). Minimal technical telemetry (tool name, workspace ID, and error status) is logged for reliability; mailbox contents and contact lists are not sent to analytics or error-tracking services.
 
 ## Example Prompts
 

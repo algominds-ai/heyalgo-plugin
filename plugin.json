@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "version": "1.5.0",
-  "description": "Find your 10/10 in-market B2B buyer with 5-factor PLI scoring, build a sendable lead magnet and zero-link omnichannel campaign across Email, LinkedIn, Telnyx SMS, and AI Voice, and triage replies directly inside your AI workspace.",
+  "version": "1.5.1",
+  "description": "Hosted B2B account research and sales workspace MCP server (ai.heyalgo/mcp) with OAuth 2.1 + PKCE. Research public buying signals, enrich business emails, draft outreach sequences in paused review mode with DNC suppression and recipient permission checks, and triage replies in one Master Inbox.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Run discovery on my business, find my single best 90+ PLI buyer with proof, build a sendable lead magnet and 3-channel copy, and save them to HeyAlgo",

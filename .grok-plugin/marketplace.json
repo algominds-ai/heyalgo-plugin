@@ -5,14 +5,14 @@
     "url": "https://heyalgo.ai"
   },
   "metadata": {
-    "description": "Official HeyAlgo plugin: hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) for Grok."
+    "description": "Official HeyAlgo plugin: hosted B2B account research and review-mode sales workspace MCP server (ai.heyalgo/mcp) for Grok."
   },
   "plugins": [
     {
       "name": "heyalgo",
       "source": "./",
-      "description": "Hosted B2B sales and outbound GTM MCP server (ai.heyalgo/mcp) with 1-click OAuth 2.1, dated buying-signal buyer research, verified email enrichment, approval-gated Email/LinkedIn/Telnyx SMS/AI Voice outreach, and Master Inbox reply triage.",
-      "version": "1.5.0",
+      "description": "Hosted B2B account research and sales workspace MCP server (ai.heyalgo/mcp) with browser OAuth 2.1 + PKCE. Research public buying signals, enrich business emails, draft outreach in paused review mode with DNC suppression and permission checks, and triage replies in one Master Inbox.",
+      "version": "1.5.1",
       "homepage": "https://heyalgo.ai/mcp",
       "category": "productivity"
     }

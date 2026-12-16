@@ -1,7 +1,7 @@
 {
   "name": "heyalgo",
-  "version": "1.5.1",
-  "description": "Hosted B2B account research and sales workspace MCP server (ai.heyalgo/mcp) with browser OAuth 2.1 + PKCE. Research public buying signals, enrich business emails, draft sequences in paused review mode with DNC suppression and permission checks, and triage replies in one Master Inbox.",
+  "version": "1.5.2",
+  "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) over OAuth 2.1 + PKCE. Tools can research public buying signals, enrich work emails (public/customer/B2B enrichment sources; opt-out via eddie@algominds.ai), manage lists and drafts, and, when explicitly confirmed, publish/send outreach, delete records, create checkout/purchase actions, or change workspace access.",
   "author": {
     "name": "Algominds",
     "email": "eddie@algominds.ai",

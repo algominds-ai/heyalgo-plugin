@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -179,8 +180,11 @@ const textFiles = [
   ".cursor-plugin/rules/heyalgo-guardrails.mdc",
   "skills/first-buyer-pack/SKILL.md",
   "skills/find-buyers/SKILL.md",
+  "skills/signal-plays/SKILL.md",
   "skills/build-campaign/SKILL.md",
   "skills/triage-inbox/SKILL.md",
+  "skills/prep-and-close/SKILL.md",
+  "skills/weekly-learn/SKILL.md",
   "skills/phone-and-voice/SKILL.md",
   "templates/openai/SKILL.md",
 ];
@@ -198,6 +202,40 @@ for (const rel of textFiles) {
   const body = fs.readFileSync(path.join(ROOT, rel), "utf8");
   for (const rx of forbiddenPatterns) {
     assert(!rx.test(body), `${rel} matches forbidden pattern ${rx}`);
+  }
+}
+
+// 4b. Validate .well-known/agent-skills/index.json matches all skills/*/SKILL.md + SHA-256 digests
+const skillsIndexRel = ".well-known/agent-skills/index.json";
+const skillsIndexPath = path.join(ROOT, skillsIndexRel);
+assert(fs.existsSync(skillsIndexPath), `Missing ${skillsIndexRel}`);
+if (fs.existsSync(skillsIndexPath)) {
+  const skillsIndex = JSON.parse(fs.readFileSync(skillsIndexPath, "utf8"));
+  const skillDirs = fs
+    .readdirSync(path.join(ROOT, "skills"), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, "skills", d.name, "SKILL.md")))
+    .map((d) => d.name)
+    .sort();
+  assert(
+    Array.isArray(skillsIndex.skills) && skillsIndex.skills.length === skillDirs.length,
+    `${skillsIndexRel} has ${skillsIndex.skills?.length} skills, expected ${skillDirs.length}`,
+  );
+  for (const dir of skillDirs) {
+    const entry = skillsIndex.skills?.find((s) => s.name === dir);
+    assert(Boolean(entry), `${skillsIndexRel} missing entry for skill "${dir}"`);
+    if (entry) {
+      const actualDigest =
+        "sha256:" +
+        crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "skills", dir, "SKILL.md"))).digest("hex");
+      assert(
+        entry.digest === actualDigest,
+        `${skillsIndexRel} digest mismatch for "${dir}" (${entry.digest} !== ${actualDigest}). Run "node scripts/build-skills-index.mjs" to regenerate.`,
+      );
+      assert(
+        typeof entry.description === "string" && entry.description.length > 20,
+        `${skillsIndexRel} empty or short description for "${dir}"`,
+      );
+    }
   }
 }
 

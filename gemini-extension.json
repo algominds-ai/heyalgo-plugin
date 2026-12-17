@@ -1,6 +1,6 @@
 {
   "name": "heyalgo",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) over OAuth 2.1 + PKCE. Tools can research buying signals, enrich work emails (opt-out via eddie@algominds.ai), draft lists and sequences, and, when confirmed, publish/send outreach, delete records, create billing/purchase actions, or change workspace access.",
   "repository": "https://github.com/algominds-ai/heyalgo-plugin",
   "contextFileName": "rules/AGENTS.md",

@@ -4,7 +4,7 @@
 [![HeyAlgo MCP connector on Glama](https://glama.ai/mcp/connectors/ai.heyalgo/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.heyalgo/mcp)
 [![MCPServers.org](https://img.shields.io/badge/MCPServers.org-Live-10b981?style=flat-square)](https://mcpservers.org/servers/heyalgo-ai-mcp)
 [![Gemini CLI Extensions](https://img.shields.io/badge/Gemini%20CLI-Extension-4285F4?style=flat-square)](https://geminicli.com/extensions/)
-[![Vercel skills.sh](https://img.shields.io/badge/skills.sh-5%20Skills-000000?style=flat-square)](https://www.skills.sh/algominds-ai/heyalgo-plugin)
+[![Vercel skills.sh](https://img.shields.io/badge/skills.sh-8%20Skills-000000?style=flat-square)](https://www.skills.sh/algominds-ai/heyalgo-plugin)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-c6ff00?style=flat-square&labelColor=080808)](https://heyalgo.ai/auth.md)
 
 Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude (Web / Desktop)**, **Cursor / Grok Build**, **VS Code / GitHub Copilot**, **ChatGPT / Codex**, **AWS Kiro**, **Raycast**, **Google Antigravity**, **Gemini CLI**, **Cline**, **Kilo Code**, and **Windsurf** over the hosted Streamable HTTP MCP server (`https://app.heyalgo.ai/api/mcp`).
@@ -16,7 +16,7 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude
 - **Cursor (1-click deeplink):** [Install HeyAlgo in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=heyalgo&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBwLmhleWFsZ28uYWkvYXBpL21jcCJ9)
 - **VS Code (1-click deeplink):** [Install HeyAlgo in VS Code](vscode:mcp/install?%7B%22name%22%3A%22heyalgo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%7D)
 - **AWS Kiro (1-click install):** [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=heyalgo&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
-- **Vercel `skills.sh` (install all 5 skills into any agent):**
+- **Vercel `skills.sh` (install all 8 skills into any agent):**
   ```bash
   npx skills add algominds-ai/heyalgo-plugin
   ```
@@ -36,7 +36,7 @@ This plugin connects your AI host to the hosted HeyAlgo MCP server (`https://app
 
 | Capability Category | Plain-Language Description of Server Tools on `/api/mcp` | Available on Scoped Endpoints |
 | :--- | :--- | :--- |
-| **Read & Research** | Read workspaces, knowledge base, sender accounts, lists, sequences, inbox threads, metrics, credits, and DNC entries; run credit-metered public web search (`web_search`), B2B work-email lookup (`enrich_email`), and catalog research lookups. | Full `/api/mcp`, `?profile=core`, `?profile=research` (14 tools), `/api/mcp/openai` (52 tools) |
+| **Read & Research** | Read workspaces, knowledge base, sender accounts, lists, sequences, inbox threads, metrics, credits, and DNC entries; run credit-metered public web search (`web_search`), B2B work-email lookup (`enrich_email`), and catalog research lookups. Full `/api/mcp` also exposes workspace snapshots (`get_workspace_snapshot`), LinkedIn lookup (`research_linkedin_live`), pipeline leak audits (`audit_pipeline_leaks`), calendar availability (`check_calendar_schedule`), recorded call review (`review_recorded_call`), and CRM pipeline deals (`list_pipeline_deals`). | Full `/api/mcp`, `?profile=core`, `?profile=research` (14 tools), `/api/mcp/openai` (52 tools) |
 | **Create & Edit Drafts** | Create or update People/Companies lists, custom columns, lead rows, draft outreach sequences, sequence steps, sending schedules, DNC entries, inbox labels, and unsent reply drafts (`save_reply_draft`). | Full `/api/mcp`, `?profile=core`, `/api/mcp/openai` (lists only on `?profile=research`) |
 | **Send & Publish** | Publish or resume outbound sequences (`set_sequence_status`), approve queued drafts for sending (`approve_sequence_drafts`), configure Reply Agent modes including optional automatic replies (`update_reply_agent_settings`, `update_sms_reply_agent`), send SMS/MMS (`send_sms`, `send_mms`), and place outbound human or AI voice calls (`place_phone_call`, `start_ai_voice_call`). | Email/LinkedIn publish & reply settings on `/api/mcp`, `?profile=core`, `/api/mcp/openai`; SMS/Voice only on `/api/mcp` and `?profile=outreach` (excluded from `/api/mcp/openai` and `?profile=research`) |
 | **Delete, Archive & Remove** | Permanently delete lists, list rows, draft/archived sequences, sequence steps, sending schedules, automations, workspaces, and release phone numbers (`delete_list`, `remove_list_rows`, `delete_sequence`, `archive_sequence`, `remove_sequence_step`, `delete_schedule`, `delete_automation`, `delete_workspace`, `release_phone_number`, `discard_reply_draft`). | Full `/api/mcp` (list/sequence/schedule/draft deletes on `/api/mcp/openai`; excluded from `?profile=research`) |
@@ -64,11 +64,14 @@ Because HeyAlgo tools (`web_search`, `enrich_email`, `get_list_rows`) can return
 
 - **Hosted Remote MCP Server (`https://app.heyalgo.ai/api/mcp`)**: Streamable HTTP (`ai.heyalgo/mcp` on the Official MCP Registry) with OAuth 2.1 + PKCE (`S256`), RFC 7591 Dynamic Client Registration, scoped toolset profiles (`?profile=research|core|outreach|agency|full` and `/api/mcp/openai`), Gmail read-only (`canSend`/`readOnly`/`reconnectUrl`) diagnostics, and interactive MCP Apps (`ui://` views).
 - **Interactive MCP Apps (`ui://` views)**: Renders HeyAlgo's Leads Dossier, Campaigns Flow Blueprint, Master Inbox, and Workspace Overview directly inside MCP Apps-capable hosts.
-- **5 Guided GTM Skills (`skills/*/SKILL.md`)**:
+- **8 Guided GTM Skills (`skills/*/SKILL.md` + `.well-known/agent-skills/index.json`) covering the full 5-step GTM loop (Find, Write, Check, Reply, Learn)**:
   - `/first-buyer-pack` - Guided 3-question ICP discovery, `<45-day` live signal search, 5-factor PLI rubric + rejected candidates, Buying Chain, sendable 1-page Lead Magnet, compliant multi-channel copy with opt-out instructions, and confirmation-gated list/sequence creation.
   - `/find-buyers` - Research in-market B2B buyers with dated buying signals (`web_search` and optional catalog lookups), save approved rows into a list, enrich work emails on separate request, and open the Leads view.
-  - `/build-campaign` - Draft multi-channel outreach sequences (Email, LinkedIn, Telnyx SMS with `has_phone` branching), configure opt-outs and review mode, run pre-flight validation via `get_sequence`, and wait for explicit approval before publishing.
+  - `/signal-plays` - Run 12 proven trigger-based B2B, inbound-led, value-first, and recruiting plays (Fresh Funding, Hire Us Instead, Champion Job Changes, Competitor Complaints, LinkedIn Post Engagers, Before the Job Post, Spot the Missing Recruiter, New ATS Switch, Quiet Growth) natively through one HeyAlgo MCP server.
+  - `/build-campaign` - Lock a Strategy Brief and closed claim set, run an Anti-AI-Slop Copy QC Gate, draft compliant multi-channel outreach sequences (Email, LinkedIn, Telnyx SMS with `has_phone` branching) in review mode, run pre-flight validation via `get_sequence`, and wait for explicit approval before publishing.
   - `/triage-inbox` - Triage Master Inbox and phone/SMS replies, classify sentiment, honor DNC and opt-outs immediately, and save reply drafts for human review.
+  - `/prep-and-close` - Generate pre-call research briefs from upcoming calendar events, extract verbatim buyer objections from recorded calls, draft demo no-show recoveries, and run closed-lost reactivation without sending unapproved messages.
+  - `/weekly-learn` - Run weekly GTM performance reviews, audit live pipeline leaks (stale positive replies, paused sequences, broken seats), cluster positive-reply buyers into 3 micro-segments (Agentic Autoresearch Loop), and propose approval-gated ICP updates.
   - `/phone-and-voice` - Configure Telnyx 10DLC/UK compliance, SMS Reply Agent pacing, and LiveKit GPT-Live 1.1 AI Voice calls with TCPA consent checks and phone DNC suppression.
 - **Compliance & Guardrails (`rules/AGENTS.md`)**: Enforces explicit user confirmation and target previews before sending, publishing, deleting, purchasing, or changing access; explicit opt-out and DNC compliance; and zero silent conversation capture.
 

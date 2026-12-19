@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="HeyAlgo">
+  <rect x="24" y="24" width="208" height="208" rx="46" fill="#08090a"/>
+  <rect x="25" y="25" width="206" height="206" rx="45" fill="none" stroke="rgba(209,254,23,0.28)" stroke-width="2"/>
+  <svg x="54" y="54" width="148" height="148" viewBox="-16 -16 532 457" fill="#d1fe17">
+    <path d="M253 0 500 425H353L226 204C197 154 192 105 215 65Z"/>
+    <path d="M0 425 62 317C85 277 122 252 168 252H248L147 425Z"/>
+  </svg>
+</svg>

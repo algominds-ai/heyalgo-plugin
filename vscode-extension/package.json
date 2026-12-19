@@ -1,0 +1,76 @@
+{
+  "name": "heyalgo-mcp",
+  "displayName": "HeyAlgo MCP - B2B Outbound & GTM",
+  "description": "Connect VS Code, Cursor, Windsurf, Kiro, and Trae directly to HeyAlgo's hosted Streamable HTTP MCP server (OAuth 2.1, zero API keys) for B2B buying-signal research, verified email enrichment, review-gated outreach drafts, and Master Inbox triage.",
+  "version": "1.0.0",
+  "publisher": "algominds",
+  "icon": "assets/logo.png",
+  "license": "MIT",
+  "homepage": "https://heyalgo.ai/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/algominds-ai/heyalgo-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/algominds-ai/heyalgo-plugin/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "heyalgo",
+    "gtm",
+    "sales",
+    "b2b",
+    "outbound",
+    "lead-generation",
+    "ai-agent"
+  ],
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "heyalgo.mcpServerProvider",
+        "label": "HeyAlgo MCP"
+      }
+    ],
+    "configuration": {
+      "title": "HeyAlgo MCP",
+      "properties": {
+        "heyalgo.mcp.profile": {
+          "type": "string",
+          "default": "core",
+          "enum": [
+            "core",
+            "full",
+            "research",
+            "outreach",
+            "agency"
+          ],
+          "description": "HeyAlgo MCP toolset profile. Defaults to 'core' to keep agent context lightweight while exposing research, outreach, inbox, and workspace tools."
+        },
+        "heyalgo.mcp.endpoint": {
+          "type": "string",
+          "default": "https://app.heyalgo.ai/api/mcp",
+          "description": "Hosted HeyAlgo Streamable HTTP MCP endpoint URL."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.101.0",
+    "typescript": "^5.8.3"
+  }
+}

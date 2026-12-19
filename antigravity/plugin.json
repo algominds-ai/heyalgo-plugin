@@ -1,0 +1,37 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "heyalgo",
+  "displayName": "HeyAlgo",
+  "version": "1.5.2",
+  "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) over OAuth 2.1 + PKCE. Tools can research public buying signals, enrich work emails (public/customer/B2B enrichment sources; opt-out via eddie@algominds.ai), draft lists and sequences, and, when explicitly confirmed, publish/send outreach, delete records, create checkout/purchase actions, or change workspace access.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Research one in-market B2B buyer with a dated public trigger from the last 45 days and show me the proof in chat before saving anything",
+    "Find up to 10 Series A B2B buyers showing active hiring or funding signals and show them for my review before saving",
+    "Draft a plain-text cold email sequence with an opt-out footer in review mode and show me get_sequence without publishing"
+  ],
+  "author": {
+    "name": "Algominds",
+    "url": "https://heyalgo.ai"
+  },
+  "homepage": "https://heyalgo.ai",
+  "repository": "https://github.com/algominds-ai/heyalgo-plugin",
+  "license": "MIT",
+  "keywords": [
+    "heyalgo",
+    "sales",
+    "outbound",
+    "gtm",
+    "lead-generation",
+    "buying-signals",
+    "omnichannel",
+    "email",
+    "linkedin",
+    "sms",
+    "ai-voice",
+    "reply-agent",
+    "crm",
+    "mcp",
+    "mcp-apps"
+  ]
+}

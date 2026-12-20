@@ -25,7 +25,7 @@ Tools on `/api/mcp/openai` can:
 
 - **Data sources:** Public company websites and public web sources (`web_search`), customer-provided lists/CRMs, and workspace-configured B2B enrichment providers (e.g., BetterContact via `enrich_email`).
 - **Legal basis:** The workspace customer acts as controller relying on B2B legitimate interests (UK/EU GDPR Art. 6(1)(f) with LIA) or explicit prior recipient consent where required (including prior opt-in consent before commercial Gmail sends per https://heyalgo.ai/privacy §26.7); Algominds acts as processor and limited DNC/suppression controller.
-- **How a listed person opts out or requests removal:** Any listed person may object, opt out, or request removal free of charge anytime by emailing `eddie@algominds.ai` or `contact@algominds.ai`, or by replying to opt out (enforced via `list_dnc` and `add_dnc_entries`).
+- **How a listed person opts out or requests removal:** Any listed person may object, opt out, or request removal free of charge anytime by emailing `eddie@heyalgo.ai` or `contact@heyalgo.ai`, or by replying to opt out (enforced via `list_dnc` and `add_dnc_entries`).
 
 ## Core Safety Rules
 

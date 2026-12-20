@@ -161,7 +161,7 @@ const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
 for (const required of [
   "Data sources:",
   "Legal basis:",
-  "eddie@algominds.ai",
+  "eddie@heyalgo.ai",
   "Send & Publish",
   "Delete, Archive & Remove",
   "Pay, Billing & Purchases",

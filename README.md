@@ -51,7 +51,7 @@ Because HeyAlgo tools (`web_search`, `enrich_email`, `get_list_rows`) can return
 
 - **Data sources:** Public company websites and public web data searched via Exa (`web_search`), prospect lists and CRM records supplied by the workspace customer, and workspace-configured third-party B2B enrichment providers (such as BetterContact).
 - **Legal basis:** The workspace customer acts as data controller (or joint controller for selected discovery and enrichment steps) relying on B2B legitimate interests under UK/EU GDPR Article 6(1)(f) supported by a Legitimate Interests Assessment, or explicit prior recipient consent where required by applicable law or mailbox provider rules (including prior opt-in consent before commercial Gmail sends per [Privacy Policy §26.7](https://heyalgo.ai/privacy)). AI Empowerment Ltd (trading as Algominds) acts as data processor on the customer's documented instructions and as limited controller for suppression/Do-Not-Contact lists, deliverability protection, and legal compliance.
-- **How a listed person opts out or requests removal:** Any listed person may object to direct marketing, opt out, or request erasure and suppression free of charge at any time by emailing **[eddie@algominds.ai](mailto:eddie@algominds.ai)** (privacy) or **[contact@algominds.ai](mailto:contact@algominds.ai)** (general), or by replying with an opt-out or unsubscribe request to any outreach message. Suppressed addresses, domains, profiles, and phone numbers are added to server-side Do-Not-Contact lists (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`) and excluded from future outreach.
+- **How a listed person opts out or requests removal:** Any listed person may object to direct marketing, opt out, or request erasure and suppression free of charge at any time by emailing **[eddie@heyalgo.ai](mailto:eddie@heyalgo.ai)** (privacy) or **[contact@heyalgo.ai](mailto:contact@heyalgo.ai)** (general), or by replying with an opt-out or unsubscribe request to any outreach message. Suppressed addresses, domains, profiles, and phone numbers are added to server-side Do-Not-Contact lists (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`) and excluded from future outreach.
 
 ## Cold Outreach Opt-Out & Approval Controls
 
@@ -174,5 +174,5 @@ HeyAlgo uses browser-based OAuth 2.1 with PKCE (`S256`) and RFC 7591 Dynamic Cli
 - Privacy Policy: https://heyalgo.ai/privacy
 - Terms of Service: https://heyalgo.ai/terms
 - Security & DPA: https://heyalgo.ai/security
-- Privacy & Removal Requests: eddie@algominds.ai / contact@algominds.ai
+- Privacy & Removal Requests: eddie@heyalgo.ai / contact@heyalgo.ai
 - Support: support@heyalgo.ai (https://heyalgo.ai/support)

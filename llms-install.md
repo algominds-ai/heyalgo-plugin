@@ -21,7 +21,7 @@ The full `/api/mcp` server exposes tools that can **read and research** workspac
 
 - **Data sources:** Public company websites and public web data (Exa search), customer-supplied lists/CRMs, and workspace-configured B2B enrichment providers (e.g., BetterContact).
 - **Legal basis:** Customer acts as controller relying on B2B legitimate interests (UK/EU GDPR Art. 6(1)(f) with LIA) or prior recipient consent where required (including prior opt-in consent for commercial Gmail sends per Privacy Policy §26.7); Algominds acts as processor and limited DNC/suppression controller.
-- **Opt-out & removal:** Any listed person may object, opt out, or request erasure free of charge anytime by emailing `eddie@algominds.ai` (privacy) or `contact@algominds.ai`, or by replying to opt out (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`). Full policy: https://heyalgo.ai/privacy.
+- **Opt-out & removal:** Any listed person may object, opt out, or request erasure free of charge anytime by emailing `eddie@heyalgo.ai` (privacy) or `contact@heyalgo.ai`, or by replying to opt out (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`). Full policy: https://heyalgo.ai/privacy.
 
 ## Step 1: Add HeyAlgo to MCP Settings
 

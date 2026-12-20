@@ -1,11 +1,11 @@
 {
   "name": "heyalgo",
   "displayName": "HeyAlgo",
-  "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) for Cursor over OAuth 2.1 + PKCE. Tools can research buyers, enrich work emails (opt-out via eddie@algominds.ai), draft lists and sequences, and, when confirmed, publish/send outreach, delete records, create checkout/purchase actions, or change workspace access.",
+  "description": "Hosted B2B sales and GTM MCP server (ai.heyalgo/mcp) for Cursor over OAuth 2.1 + PKCE. Tools can research buyers, enrich work emails (opt-out via eddie@heyalgo.ai), draft lists and sequences, and, when confirmed, publish/send outreach, delete records, create checkout/purchase actions, or change workspace access.",
   "version": "1.5.2",
   "author": {
     "name": "Algominds",
-    "email": "eddie@algominds.ai"
+    "email": "eddie@heyalgo.ai"
   },
   "homepage": "https://heyalgo.ai",
   "repository": "https://github.com/algominds-ai/heyalgo-plugin",

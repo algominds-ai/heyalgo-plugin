@@ -28,11 +28,9 @@ The full `/api/mcp` server exposes tools that can **read and research** workspac
 
 ### Claude (Web & Desktop)
 
-Use the verified 1-click official Anthropic Claude Directory listing (recommended):
+Install in 1 click from the official Anthropic Claude Directory:
 
 - `https://claude.ai/directory/heyalgo-ai`
-
-For Telnyx SMS, LiveKit AI voice, or direct launch tools, add `https://app.heyalgo.ai/api/mcp` as a custom connector at `https://claude.ai/settings/connectors`.
 
 ### Cline (`cline_mcp_settings.json`)
 
@@ -53,7 +51,9 @@ Add the following entry inside `"mcpServers"` in Cline's `cline_mcp_settings.jso
 
 > Use `"url": "https://app.heyalgo.ai/api/mcp"` for all 140+ tools, or `"url": "https://app.heyalgo.ai/api/mcp?profile=research"` for research and list building only.
 
-### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+### VS Code / GitHub Copilot (Official Marketplace)
+
+Install the official **HeyAlgo MCP** extension from the VS Code Marketplace (`https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp`) or the GitHub MCP Registry (`https://github.com/mcp/ai.heyalgo/mcp`). For workspace-scoped config in `.vscode/mcp.json`:
 
 ```json
 {

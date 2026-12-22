@@ -5,7 +5,8 @@ This file guides AI coding agents (Cline, Cursor, VS Code Copilot, Windsurf, Roo
 ## Server Details
 
 - **Server Name:** `heyalgo`
-- **Official MCP Registry ID:** `ai.heyalgo/mcp`
+- **Official Claude Directory (1-click Web/Desktop):** `https://claude.ai/directory/heyalgo-ai`
+- **Official MCP Registry ID:** `ai.heyalgo/mcp` (`https://github.com/mcp/ai.heyalgo/mcp`)
 - **Transport:** Streamable HTTP (remote hosted server - no local packages, Docker containers, or static API keys required)
 - **Endpoint URL (full catalog):** `https://app.heyalgo.ai/api/mcp`
 - **Endpoint URL (core profile, recommended for IDE context efficiency):** `https://app.heyalgo.ai/api/mcp?profile=core`
@@ -24,6 +25,14 @@ The full `/api/mcp` server exposes tools that can **read and research** workspac
 - **Opt-out & removal:** Any listed person may object, opt out, or request erasure free of charge anytime by emailing `eddie@heyalgo.ai` (privacy) or `contact@heyalgo.ai`, or by replying to opt out (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`). Full policy: https://heyalgo.ai/privacy.
 
 ## Step 1: Add HeyAlgo to MCP Settings
+
+### Claude (Web & Desktop)
+
+Use the verified 1-click official Anthropic Claude Directory listing (recommended):
+
+- `https://claude.ai/directory/heyalgo-ai`
+
+For Telnyx SMS, LiveKit AI voice, or direct launch tools, add `https://app.heyalgo.ai/api/mcp` as a custom connector at `https://claude.ai/settings/connectors`.
 
 ### Cline (`cline_mcp_settings.json`)
 

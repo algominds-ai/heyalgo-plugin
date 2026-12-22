@@ -13,6 +13,7 @@ Connect your IDE's AI agent directly to the hosted **HeyAlgo** MCP server (`http
 - `heyalgo.mcp.endpoint` (default: `https://app.heyalgo.ai/api/mcp`): Hosted Streamable HTTP endpoint.
 
 ## Links
+- Official Claude Directory (Web & Desktop): https://claude.ai/directory/heyalgo-ai
 - Install & Docs: https://heyalgo.ai/mcp
 - OAuth 2.1 Spec: https://heyalgo.ai/auth.md
 - Privacy Policy: https://heyalgo.ai/privacy

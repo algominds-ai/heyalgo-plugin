@@ -18,4 +18,4 @@ Official Agent Plugins v1.0.0 package for **HeyAlgo by Algominds** (`ai.heyalgo/
 - Server-side Do-Not-Contact (DNC) suppression across emails and domains; B2B contact opt-out or erasure anytime via `eddie@heyalgo.ai`.
 - Requires a HeyAlgo account (free to start with 15,000 research credits; paid plans for higher volume).
 
-Docs: https://heyalgo.ai/mcp | Privacy: https://heyalgo.ai/privacy
+Official Claude Directory (1-click): https://claude.ai/directory/heyalgo-ai | Docs: https://heyalgo.ai/mcp | Privacy: https://heyalgo.ai/privacy

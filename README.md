@@ -1,6 +1,8 @@
 # HeyAlgo Official MCP Server & Universal AI Plugin
 
+[![Claude Directory](https://img.shields.io/badge/Claude%20Directory-HeyAlgo%20AI-D97757?style=flat-square)](https://claude.ai/directory/heyalgo-ai)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.heyalgo%2Fmcp-000000?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=heyalgo)
+[![GitHub MCP](https://img.shields.io/badge/GitHub%20MCP-Live-181717?style=flat-square)](https://github.com/mcp/ai.heyalgo/mcp)
 [![HeyAlgo MCP connector on Glama](https://glama.ai/mcp/connectors/ai.heyalgo/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.heyalgo/mcp)
 [![MCPServers.org](https://img.shields.io/badge/MCPServers.org-Live-10b981?style=flat-square)](https://mcpservers.org/servers/heyalgo-ai-mcp)
 [![Gemini CLI Extensions](https://img.shields.io/badge/Gemini%20CLI-Extension-4285F4?style=flat-square)](https://geminicli.com/extensions/)
@@ -13,6 +15,7 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude
 
 ## One-Click Install
 
+- **Claude (Web & Desktop, 1-click official Anthropic directory):** [Add HeyAlgo AI in Claude](https://claude.ai/directory/heyalgo-ai) *(opens the direct listing; Anthropic directory search currently matches exact "HeyAlgo AI")*
 - **Cursor (1-click deeplink):** [Install HeyAlgo in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=heyalgo&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBwLmhleWFsZ28uYWkvYXBpL21jcCJ9)
 - **VS Code (1-click deeplink):** [Install HeyAlgo in VS Code](vscode:mcp/install?%7B%22name%22%3A%22heyalgo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%7D)
 - **AWS Kiro (1-click install):** [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=heyalgo&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
@@ -73,6 +76,14 @@ Because HeyAlgo tools (`web_search`, `enrich_email`, `get_list_rows`) can return
 - **Compliance & Guardrails (`rules/AGENTS.md`)**: Enforces explicit user confirmation and target previews before sending, publishing, deleting, purchasing, or changing access; explicit opt-out and DNC compliance; and zero silent conversation capture.
 
 ## Installation by Client
+
+### Claude (Web & Desktop)
+
+Install in 1 click from the official Anthropic Claude Directory (recommended for buyer research, lists, email drafts, and Master Inbox):
+
+- [https://claude.ai/directory/heyalgo-ai](https://claude.ai/directory/heyalgo-ai)
+
+If you also need Telnyx SMS, LiveKit AI voice, or direct campaign launch from Claude, add `https://app.heyalgo.ai/api/mcp` under **Settings -> Connectors -> Add custom connector** (`https://claude.ai/settings/connectors`).
 
 ### Claude Code
 

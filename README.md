@@ -3,10 +3,9 @@
 [![Claude Directory](https://img.shields.io/badge/Claude%20Directory-HeyAlgo%20AI-D97757?style=flat-square)](https://claude.ai/directory/heyalgo-ai)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.heyalgo%2Fmcp-000000?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=heyalgo)
 [![GitHub MCP](https://img.shields.io/badge/GitHub%20MCP-Live-181717?style=flat-square)](https://github.com/mcp/ai.heyalgo/mcp)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp)
+[![Gemini CLI Extensions](https://img.shields.io/badge/Gemini%20CLI-Extension-4285F4?style=flat-square)](https://geminicli.com/extensions/?name=algominds-aiheyalgo-plugin)
 [![HeyAlgo MCP connector on Glama](https://glama.ai/mcp/connectors/ai.heyalgo/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.heyalgo/mcp)
-[![MCPServers.org](https://img.shields.io/badge/MCPServers.org-Live-10b981?style=flat-square)](https://mcpservers.org/servers/heyalgo-ai-mcp)
-[![Gemini CLI Extensions](https://img.shields.io/badge/Gemini%20CLI-Extension-4285F4?style=flat-square)](https://geminicli.com/extensions/)
-[![Vercel skills.sh](https://img.shields.io/badge/skills.sh-5%20Skills-000000?style=flat-square)](https://www.skills.sh/algominds-ai/heyalgo-plugin)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-c6ff00?style=flat-square&labelColor=080808)](https://heyalgo.ai/auth.md)
 
 Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude (Web / Desktop)**, **Cursor / Grok Build**, **VS Code / GitHub Copilot**, **ChatGPT / Codex**, **AWS Kiro**, **Raycast**, **Google Antigravity**, **Gemini CLI**, **Cline**, **Kilo Code**, and **Windsurf** over the hosted Streamable HTTP MCP server (`https://app.heyalgo.ai/api/mcp`).
@@ -15,9 +14,9 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude
 
 ## One-Click Install
 
-- **Claude (Web & Desktop, 1-click official Anthropic directory):** [Add HeyAlgo AI in Claude](https://claude.ai/directory/heyalgo-ai) *(opens the direct listing; Anthropic directory search currently matches exact "HeyAlgo AI")*
+- **Claude (Web & Desktop, official Anthropic directory):** [Add HeyAlgo AI in Claude](https://claude.ai/directory/heyalgo-ai)
+- **VS Code (official VS Code Marketplace):** [Install HeyAlgo MCP in VS Code](https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp) (also on [GitHub MCP Registry](https://github.com/mcp/ai.heyalgo/mcp))
 - **Cursor (1-click deeplink):** [Install HeyAlgo in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=heyalgo&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBwLmhleWFsZ28uYWkvYXBpL21jcCJ9)
-- **VS Code (1-click deeplink):** [Install HeyAlgo in VS Code](vscode:mcp/install?%7B%22name%22%3A%22heyalgo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%7D)
 - **AWS Kiro (1-click install):** [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=heyalgo&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 - **Vercel `skills.sh` (install all 5 skills into any agent):**
   ```bash
@@ -79,11 +78,9 @@ Because HeyAlgo tools (`web_search`, `enrich_email`, `get_list_rows`) can return
 
 ### Claude (Web & Desktop)
 
-Install in 1 click from the official Anthropic Claude Directory (recommended for buyer research, lists, email drafts, and Master Inbox):
+Install in 1 click from the official Anthropic Claude Directory:
 
 - [https://claude.ai/directory/heyalgo-ai](https://claude.ai/directory/heyalgo-ai)
-
-If you also need Telnyx SMS, LiveKit AI voice, or direct campaign launch from Claude, add `https://app.heyalgo.ai/api/mcp` under **Settings -> Connectors -> Add custom connector** (`https://claude.ai/settings/connectors`).
 
 ### Claude Code
 

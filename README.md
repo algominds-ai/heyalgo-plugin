@@ -4,6 +4,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-ai.heyalgo%2Fmcp-000000?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=heyalgo)
 [![GitHub MCP](https://img.shields.io/badge/GitHub%20MCP-Live-181717?style=flat-square)](https://github.com/mcp/ai.heyalgo/mcp)
 [![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp)
+[![Open VSX Registry](https://img.shields.io/badge/Open%20VSX-Verified-a60ee5?style=flat-square)](https://open-vsx.org/extension/heyalgo/heyalgo-mcp)
 [![Gemini CLI Extensions](https://img.shields.io/badge/Gemini%20CLI-Extension-4285F4?style=flat-square)](https://geminicli.com/extensions/?name=algominds-aiheyalgo-plugin)
 [![HeyAlgo MCP connector on Glama](https://glama.ai/mcp/connectors/ai.heyalgo/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.heyalgo/mcp)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-c6ff00?style=flat-square&labelColor=080808)](https://heyalgo.ai/auth.md)
@@ -16,6 +17,7 @@ Connect **HeyAlgo** (`https://heyalgo.ai`) directly to **Claude Code**, **Claude
 
 - **Claude (Web & Desktop, official Anthropic directory):** [Add HeyAlgo AI in Claude](https://claude.ai/directory/heyalgo-ai)
 - **VS Code (official VS Code Marketplace):** [Install HeyAlgo MCP in VS Code](https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp) (also on [GitHub MCP Registry](https://github.com/mcp/ai.heyalgo/mcp))
+- **Cursor, Windsurf, Kiro, Trae & Antigravity (official Open VSX Registry):** [Install `heyalgo.heyalgo-mcp` on Open VSX](https://open-vsx.org/extension/heyalgo/heyalgo-mcp)
 - **Cursor (1-click deeplink):** [Install HeyAlgo in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=heyalgo&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBwLmhleWFsZ28uYWkvYXBpL21jcCJ9)
 - **AWS Kiro (1-click install):** [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=heyalgo&config=%7B%22url%22%3A%22https%3A%2F%2Fapp.heyalgo.ai%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 - **Vercel `skills.sh` (install all 5 skills into any agent):**

@@ -6,6 +6,7 @@ This file guides AI coding agents (Cline, Cursor, VS Code Copilot, Windsurf, Roo
 
 - **Server Name:** `heyalgo`
 - **Official Claude Directory (1-click Web/Desktop):** `https://claude.ai/directory/heyalgo-ai`
+- **Official IDE Extensions:** VS Code Marketplace (`https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp`) | Open VSX Registry for Cursor/Windsurf/Kiro/Antigravity (`https://open-vsx.org/extension/heyalgo/heyalgo-mcp`)
 - **Official MCP Registry ID:** `ai.heyalgo/mcp` (`https://github.com/mcp/ai.heyalgo/mcp`)
 - **Transport:** Streamable HTTP (remote hosted server - no local packages, Docker containers, or static API keys required)
 - **Endpoint URL (full catalog):** `https://app.heyalgo.ai/api/mcp`

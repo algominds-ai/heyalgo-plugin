@@ -14,6 +14,8 @@ Connect your IDE's AI agent directly to the hosted **HeyAlgo** MCP server (`http
 
 ## Links
 - Official Claude Directory (Web & Desktop): https://claude.ai/directory/heyalgo-ai
+- Official VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=heyalgo.heyalgo-mcp
+- Official Open VSX Registry (Cursor, Windsurf, Kiro, Trae, Antigravity): https://open-vsx.org/extension/heyalgo/heyalgo-mcp
 - Install & Docs: https://heyalgo.ai/mcp
 - OAuth 2.1 Spec: https://heyalgo.ai/auth.md
 - Privacy Policy: https://heyalgo.ai/privacy

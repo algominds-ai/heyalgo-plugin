@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "heyalgo",
-  "version": "1.5.2",
-  "description": "Hosted B2B buyer research, prospect list management, verified email enrichment, plain-text outreach drafting, and Master Inbox triage MCP server and GTM skills plugin for HeyAlgo by Algominds.",
+  "version": "1.6.0",
+  "description": "Hosted B2B buyer research, prospect list management, verified email enrichment, plain-text outreach drafting, and Master Inbox triage MCP server and GTM skills plugin for HeyAlgo.",
   "author": {
-    "name": "Algominds",
+    "name": "HeyAlgo",
     "url": "https://heyalgo.ai"
   },
   "homepage": "https://heyalgo.ai/mcp",

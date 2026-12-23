@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -7,61 +8,20 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// Exact 52-tool allowlist from heyalgo-gtm/src/server/mcp/profiles.ts (OPENAI_TOOLS)
-const OPENAI_TOOLS = new Set([
-  "list_workspaces",
-  "get_billing_status",
-  "get_credits",
-  "get_knowledge_base",
-  "update_knowledge_base",
-  "get_member_profile",
-  "update_member_profile",
-  "list_schedules",
-  "create_schedule",
-  "update_schedule",
-  "delete_schedule",
-  "list_dnc",
-  "add_dnc_entries",
-  "remove_dnc_entry",
-  "list_accounts",
-  "get_connect_account_link",
-  "web_search",
+// The names the live server returns, per endpoint. To refresh them after the server gains or
+// loses a tool, run scripts/refresh-served-tools.mjs (its header says how).
+const served = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/served-tools.json"), "utf8"));
+const isServedOn = (name, endpoint) => (served.tools[name] ?? "").split(" ").includes(endpoint);
+
+// These files make up the ZIP submitted to the OpenAI directory, so they change only together
+// with a new submission. The endpoint has dropped these names since; the next submission
+// catches up. Any other name fails, and so does an entry here that is no longer needed.
+const OPENAI_PACKAGE_FILES = [".codex-plugin/plugin.json", "templates/openai/SKILL.md"];
+const OPENAI_PACKAGE_NEXT_SUBMISSION = new Set([
   "enrich_email",
-  "list_lists",
-  "create_list",
-  "rename_list",
-  "delete_list",
-  "add_list_columns",
-  "add_leads_to_list",
-  "get_list_rows",
-  "remove_list_rows",
-  "list_sequences",
-  "get_sequence",
-  "create_sequence",
-  "duplicate_sequence",
-  "rename_sequence",
-  "update_sequence_settings",
-  "add_sequence_step",
-  "update_sequence_step",
-  "remove_sequence_step",
-  "archive_sequence",
-  "delete_sequence",
   "set_sequence_status",
-  "get_sequence_review_queue",
   "approve_sequence_drafts",
-  "skip_sequence_draft",
-  "get_workspace_metrics",
-  "list_conversations",
-  "get_conversation_thread",
-  "classify_reply",
-  "update_conversation_state",
-  "save_reply_draft",
-  "discard_reply_draft",
-  "get_reply_agent_settings",
-  "update_reply_agent_settings",
-  "list_conversation_labels",
-  "create_conversation_label",
-  "set_conversation_label",
+  "52 tools",
 ]);
 
 const errors = [];
@@ -69,20 +29,24 @@ const assert = (cond, msg) => {
   if (!cond) errors.push(msg);
 };
 
-// 1. Validate all JSON manifests parse and align on version 1.5.2
+// 1. Validate all JSON manifests parse and share one version. The OpenAI package keeps the
+// version it was submitted with, so .codex-plugin/plugin.json is parsed but not compared.
 const versionedManifests = [
   ".claude-plugin/plugin.json",
   ".claude-plugin/marketplace.json",
-  ".codex-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
   ".grok-plugin/plugin.json",
   ".grok-plugin/marketplace.json",
   "plugin.json",
   "gemini-extension.json",
+  "antigravity/plugin.json",
+  "plugins/heyalgo/plugin.json",
+  "lobehub/lhm.plugin.json",
 ];
 
 const jsonFiles = [
   ...versionedManifests,
+  ".codex-plugin/plugin.json",
   ".mcp.json",
   "mcp.json",
   "mcp_config.json",
@@ -101,8 +65,8 @@ for (const rel of jsonFiles) {
   }
 }
 
-const expectedVersion = parsed[".codex-plugin/plugin.json"]?.version;
-assert(Boolean(expectedVersion), "Missing version in .codex-plugin/plugin.json");
+const expectedVersion = parsed["plugin.json"]?.version;
+assert(Boolean(expectedVersion), "Missing version in plugin.json");
 for (const rel of versionedManifests) {
   const doc = parsed[rel];
   if (!doc) continue;
@@ -149,7 +113,7 @@ if (codex) {
     assert(tools.length > 0, `Test case "${tc.description}" has no tools_triggered`);
     for (const t of tools) {
       assert(
-        OPENAI_TOOLS.has(t),
+        isServedOn(t, "openai"),
         `OpenAI test case "${tc.description}" references tool "${t}" not in /api/mcp/openai`,
       );
     }
@@ -172,18 +136,14 @@ for (const required of [
 }
 
 // 4. Scan all docs, rules, skills, templates for forbidden contradiction / policy strings
-const textFiles = [
-  "README.md",
-  "llms-install.md",
-  "rules/AGENTS.md",
-  ".cursor-plugin/rules/heyalgo-guardrails.mdc",
-  "skills/first-buyer-pack/SKILL.md",
-  "skills/find-buyers/SKILL.md",
-  "skills/build-campaign/SKILL.md",
-  "skills/triage-inbox/SKILL.md",
-  "skills/phone-and-voice/SKILL.md",
-  "templates/openai/SKILL.md",
-];
+const docFiles = (dir = "") =>
+  fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((d) => {
+    const rel = path.posix.join(dir, d.name);
+    if (!d.isDirectory()) return /\.(md|mdc|json)$/.test(d.name) ? [rel] : [];
+    const isHidden = d.name.startsWith(".") && !/^\.([a-z]+-plugin|well-known)$/.test(d.name);
+    return isHidden || ["node_modules", "dist", "out", "scripts"].includes(d.name) ? [] : docFiles(rel);
+  });
+const checkedDocs = docFiles();
 
 const forbiddenPatterns = [
   /includeUnsubscribeFooter:\s*false/i,
@@ -194,12 +154,117 @@ const forbiddenPatterns = [
   /Persist immediately/i,
 ];
 
-for (const rel of textFiles) {
+for (const rel of checkedDocs) {
   const body = fs.readFileSync(path.join(ROOT, rel), "utf8");
   for (const rx of forbiddenPatterns) {
     assert(!rx.test(body), `${rel} matches forbidden pattern ${rx}`);
   }
 }
+
+// 4b. Validate .well-known/agent-skills/index.json matches all skills/*/SKILL.md + SHA-256 digests
+const skillsIndexRel = ".well-known/agent-skills/index.json";
+const skillsIndexPath = path.join(ROOT, skillsIndexRel);
+assert(fs.existsSync(skillsIndexPath), `Missing ${skillsIndexRel}`);
+if (fs.existsSync(skillsIndexPath)) {
+  const skillsIndex = JSON.parse(fs.readFileSync(skillsIndexPath, "utf8"));
+  const skillDirs = fs
+    .readdirSync(path.join(ROOT, "skills"), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(ROOT, "skills", d.name, "SKILL.md")))
+    .map((d) => d.name)
+    .sort();
+  assert(
+    Array.isArray(skillsIndex.skills) && skillsIndex.skills.length === skillDirs.length,
+    `${skillsIndexRel} has ${skillsIndex.skills?.length} skills, expected ${skillDirs.length}`,
+  );
+  for (const dir of skillDirs) {
+    const entry = skillsIndex.skills?.find((s) => s.name === dir);
+    assert(Boolean(entry), `${skillsIndexRel} missing entry for skill "${dir}"`);
+    if (entry) {
+      const actualDigest =
+        "sha256:" +
+        crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "skills", dir, "SKILL.md"))).digest("hex");
+      assert(
+        entry.digest === actualDigest,
+        `${skillsIndexRel} digest mismatch for "${dir}" (${entry.digest} !== ${actualDigest}). Run "node scripts/build-skills-index.mjs" to regenerate.`,
+      );
+      assert(
+        typeof entry.description === "string" && entry.description.length > 20,
+        `${skillsIndexRel} empty or short description for "${dir}"`,
+      );
+    }
+  }
+}
+
+// 4c. The packaged copies of the skills and rules must match the originals
+const listFiles = (dir) =>
+  fs
+    .readdirSync(path.join(ROOT, dir), { recursive: true, withFileTypes: true })
+    .filter((d) => d.isFile() && !d.parentPath.includes("__pycache__") && d.name !== ".DS_Store")
+    .map((d) => path.relative(path.join(ROOT, dir), path.join(d.parentPath, d.name)))
+    .sort();
+for (const [original, copy] of [
+  ["skills", "antigravity/skills"],
+  ["skills", "plugins/heyalgo/skills"],
+  ["rules", "antigravity/rules"],
+]) {
+  for (const rel of new Set([...listFiles(original), ...listFiles(copy)])) {
+    const [a, b] = [original, copy].map((dir) => path.join(ROOT, dir, rel));
+    assert(
+      fs.existsSync(a) && fs.existsSync(b) && fs.readFileSync(a).equals(fs.readFileSync(b)),
+      `${copy}/${rel} differs from ${original}/${rel}. Copy ${original}/ over ${copy}/.`,
+    );
+  }
+}
+
+// 4d. Every tool name in a skill, rule, manifest or README must be one the server serves
+const NOT_TOOLS = new Set([
+  "authorization_servers",
+  "billing_required",
+  "every_message",
+  "has_phone",
+  "linkedin_invite",
+  "not_interested",
+  "out_of_office",
+  "skill_dir",
+]);
+const TOOL_LIKE_NAME = /(?<![\w/.-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w/]|\.(?:json|py|md)\b)/g;
+const TOOL_COUNT = /\b(\d+)(\+?)[- ]tools?\b/g;
+
+// JSON keys are not prose, so blank them out and keep the line numbers.
+const readLines = (rel) =>
+  fs
+    .readFileSync(path.join(ROOT, rel), "utf8")
+    .split("\n")
+    .map((line) => (rel.endsWith(".json") ? line.replace(/^(\s*)"[^"]*"\s*:/, "$1") : line));
+
+const pending = new Set();
+for (const rel of checkedDocs) {
+  const isOpenAiPackage = OPENAI_PACKAGE_FILES.includes(rel);
+  for (const [index, line] of readLines(rel).entries()) {
+    const fail = (gap, message) => {
+      if (isOpenAiPackage && OPENAI_PACKAGE_NEXT_SUBMISSION.has(gap)) pending.add(gap);
+      else errors.push(`${rel}:${index + 1} ${message}`);
+    };
+    for (const [name] of line.matchAll(TOOL_LIKE_NAME)) {
+      if (NOT_TOOLS.has(name)) continue;
+      if (!served.tools[name]) fail(name, `names "${name}", which no documented endpoint serves`);
+      else if (isOpenAiPackage && !isServedOn(name, "openai"))
+        fail(name, `names "${name}", which /api/mcp/openai does not serve`);
+      else if (!isOpenAiPackage && !isServedOn(name, "full") && !line.includes("exposed"))
+        fail(name, `names "${name}", which /api/mcp does not serve. Say "when exposed" on that line`);
+    }
+    for (const [text, count, orMore] of line.matchAll(TOOL_COUNT)) {
+      const isTrue = isOpenAiPackage
+        ? Number(count) === served.counts.openai
+        : orMore
+          ? Number(count) <= served.counts.full
+          : Object.values(served.counts).includes(Number(count));
+      if (!isTrue) fail(`${count} tools`, `says "${text}", which matches no endpoint`);
+    }
+  }
+}
+for (const gap of OPENAI_PACKAGE_NEXT_SUBMISSION)
+  assert(pending.has(gap), `"${gap}" is fixed: remove it from OPENAI_PACKAGE_NEXT_SUBMISSION`);
 
 // 5. Test scripts/build-openai-zip.sh with BOTH relative and absolute paths
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "heyalgo-zip-test-"));
@@ -263,6 +328,8 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+if (pending.size > 0)
+  console.warn(`NOTE: update in the next OpenAI submission: ${[...pending].join(", ")}.`);
 console.log(
-  `OK: validated ${jsonFiles.length} JSON files (v${expectedVersion}), ${textFiles.length} docs/skills, and OpenAI ZIP builder (relative + absolute paths).`,
+  `OK: validated ${jsonFiles.length} JSON files (v${expectedVersion}), tool names in ${checkedDocs.length} files against ${Object.keys(served.tools).length} served tools (list of ${served.refreshed}), and OpenAI ZIP builder (relative + absolute paths).`,
 );

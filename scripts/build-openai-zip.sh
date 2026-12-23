@@ -5,7 +5,7 @@ set -euo pipefail
 # conforming to https://developers.openai.com/plugins/deploy/submission.
 # Stages ONLY:
 #   - .codex-plugin/plugin.json (pointing onboardingSkill to ./skills/heyalgo/SKILL.md)
-#   - .mcp.json (pointing strictly to the 52-tool non-commerce /api/mcp/openai endpoint)
+#   - .mcp.json (pointing strictly to the non-commerce /api/mcp/openai endpoint)
 #   - skills/heyalgo/SKILL.md (scoped strictly to /api/mcp/openai)
 #   - assets/
 

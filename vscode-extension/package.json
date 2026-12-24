@@ -2,11 +2,11 @@
   "name": "heyalgo-mcp",
   "displayName": "HeyAlgo MCP - B2B Outbound & GTM",
   "description": "Connect VS Code, Cursor, Windsurf, Kiro, and Trae directly to HeyAlgo's hosted Streamable HTTP MCP server (OAuth 2.1, zero API keys) for B2B buying-signal research, verified email enrichment, review-gated outreach drafts, and Master Inbox triage.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "heyalgo",
   "icon": "assets/logo.png",
   "license": "MIT",
-  "homepage": "https://heyalgo.ai/mcp",
+  "homepage": "https://heyalgo.ai/mcp?utm_source=vscode&utm_medium=directory",
   "repository": {
     "type": "git",
     "url": "https://github.com/algominds-ai/heyalgo-plugin.git"

@@ -1,7 +1,7 @@
 {
   "identifier": "heyalgo",
   "name": "HeyAlgo",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "description": "Hosted B2B sales MCP server. Research buyers with dated public signals, manage prospect lists and Do-Not-Contact rules, draft outreach for review, and triage replies. Sign in with your HeyAlgo account over OAuth 2.1; no API key. Tools can also send outreach, delete records, and make purchases, so keep confirmation on for those.",
   "author": "HeyAlgo",
   "authorUrl": "https://heyalgo.ai",

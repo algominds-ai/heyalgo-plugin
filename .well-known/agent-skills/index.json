@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "name": "heyalgo",
+  "description": "Official HeyAlgo skills: buyer research, signal plays, campaign drafting, inbox triage, call prep, weekly review, and phone and voice, all through the hosted HeyAlgo MCP server.",
+  "skills": [
+    {
+      "name": "build-campaign",
+      "type": "skill-md",
+      "path": "skills/build-campaign/SKILL.md",
+      "description": "Draft a compliant outreach campaign in HeyAlgo from an approved buyer list. Agree a short strategy brief and the claims the copy may make, check every step for machine-sounding writing, set opt-outs, schedule, and review mode, verify template variables and launch blockers via get_sequence, and wait for explicit user confirmation before publishing. Use when the user wants to create, edit, review, or launch an outbound campaign.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/build-campaign/SKILL.md",
+      "digest": "sha256:8960d2719afda7773b961cee6d76c43ee69578e038e1af22e6566e36ecd2bce6"
+    },
+    {
+      "name": "find-buyers",
+      "type": "skill-md",
+      "path": "skills/find-buyers/SKILL.md",
+      "description": "Research in-market B2B buyers showing dated public buying signals with live web search and optional managed research tools, show verified previews in chat first, save user-approved matches into a HeyAlgo lead list with explicit caps, enrich work emails on separate request, and open the Leads view. Use when the user asks to find leads, prospects, accounts, or buyers.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/find-buyers/SKILL.md",
+      "digest": "sha256:2f54063e8feba45d9d1defa61cf4be5cbbecdee38ab614b58480546d4cc8e5c5"
+    },
+    {
+      "name": "first-buyer-pack",
+      "type": "skill-md",
+      "path": "skills/first-buyer-pack/SKILL.md",
+      "description": "Run HeyAlgo's guided B2B buyer discovery workflow inside Claude, Antigravity, Cursor, or ChatGPT: ask up to 3 ICP discovery questions, search live in-market buyers with <45-day dated public signals, score them on a 5-factor PLI rubric (>=90/100) with rejected candidates, build a 10-element Deal Dossier + 3-person Buying Chain + 1-page Lead Magnet + compliant multi-channel draft copy with opt-outs, and wait for separate explicit confirmation before saving lists, enriching emails, drafting sequences, or publishing. Use when the user asks to \"find my perfect buyer\", \"build a buyer pack\", \"show me what HeyAlgo can find\", \"run discovery\", or \"create a lead magnet\".",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/first-buyer-pack/SKILL.md",
+      "digest": "sha256:70e2c265e7b044c3b098990f996b977aebed9e8d651416704e59616cf6c56640"
+    },
+    {
+      "name": "phone-and-voice",
+      "type": "skill-md",
+      "path": "skills/phone-and-voice/SKILL.md",
+      "description": "Set up and operate HeyAlgo Telnyx SMS, SMS Reply Agent, and LiveKit GPT-Live 1.1 AI Voice calling with 10DLC/UK compliance, TCPA written consent checks, opt-out footers, phone DNC enforcement, and explicit user confirmation before every purchase, text, call, or number release. Use when the user asks to set up SMS lines, configure the SMS reply agent, or place/configure AI voice calls.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/phone-and-voice/SKILL.md",
+      "digest": "sha256:d70556f89d46dd54bd42732bdf86ecee35d368cb9a531f460cdc270736e93645"
+    },
+    {
+      "name": "prep-and-close",
+      "type": "skill-md",
+      "path": "skills/prep-and-close/SKILL.md",
+      "description": "Write pre-call research briefs, pull objections and next steps out of call notes the user pastes, draft demo no-show recoveries, and reopen closed-lost deals with HeyAlgo. Reads the user's calendar and pipeline when the connected endpoint exposes those tools and asks the user otherwise. Keeps every outbound message as an unsent draft. Use when preparing for sales calls, following up after a call, winning back no-shows, or reactivating lost deals.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/prep-and-close/SKILL.md",
+      "digest": "sha256:66696ae73c79b52095663845ed993c5b4933bbcbbfd94449faebbe6aa1e162ed"
+    },
+    {
+      "name": "signal-plays",
+      "type": "skill-md",
+      "path": "skills/signal-plays/SKILL.md",
+      "description": "Run one of 12 signal-based B2B outbound, inbound-led, value-first, or recruiting plays in HeyAlgo, using live web search and dated job posts. Checks Do-Not-Contact first, proves one buyer before scaling, waits for an explicit cap before saving or enriching, and keeps outreach in review mode. Use when the user asks for GTM playbooks, trigger ideas, recruiting signals, competitor-complaint campaigns, champion job changes, or LinkedIn post-engager outreach.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/signal-plays/SKILL.md",
+      "digest": "sha256:a03c6d88b1f5236f57c24ad4eb9e93b3021880b5a44cb46f8c19f0c0c5720358"
+    },
+    {
+      "name": "triage-inbox",
+      "type": "skill-md",
+      "path": "skills/triage-inbox/SKILL.md",
+      "description": "Inspect HeyAlgo replies across Master Inbox (and phone/SMS threads when exposed), classify prospect sentiment, suppress opt-outs immediately via DNC, and save concise reply drafts for human review. Use when the user asks to check replies, triage their inbox, or draft follow-ups.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/triage-inbox/SKILL.md",
+      "digest": "sha256:0b37cd72b2a695f2129c3fd88f00e55639f9d018e90c6e7482ecbf9eb33927aa"
+    },
+    {
+      "name": "weekly-learn",
+      "type": "skill-md",
+      "path": "skills/weekly-learn/SKILL.md",
+      "description": "Run a weekly outreach review in HeyAlgo. Compares the last 7 completed days with the 7 before, surfaces unanswered positive replies and disconnected senders, groups the buyers who replied well once there are enough of them, and proposes ICP updates that wait for approval. Use when reviewing campaign performance, checking for missed replies, or deciding what to change next week.",
+      "url": "https://raw.githubusercontent.com/algominds-ai/heyalgo-plugin/main/skills/weekly-learn/SKILL.md",
+      "digest": "sha256:894fe5b1c3e0df4190f7d19e5ec8c87191a5631ea2c2626bc17ca73ff0089094"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ This file guides AI coding agents (Cline, Cursor, VS Code Copilot, Windsurf, Roo
 - **Endpoint URL (full catalog):** `https://app.heyalgo.ai/api/mcp`
 - **Endpoint URL (core profile, recommended for IDE context efficiency):** `https://app.heyalgo.ai/api/mcp?profile=core`
 - **Endpoint URL (research-only profile, zero send/delete/pay/access tools):** `https://app.heyalgo.ai/api/mcp?profile=research`
-- **Endpoint URL (OpenAI Directory 52-tool non-commerce profile):** `https://app.heyalgo.ai/api/mcp/openai`
+- **Endpoint URL (OpenAI Directory non-commerce profile):** `https://app.heyalgo.ai/api/mcp/openai`
 - **Authentication:** Browser-based OAuth 2.1 + PKCE (`S256`) with RFC 7591 Dynamic Client Registration and RFC 9728 Protected Resource Metadata
 
 ## What Server Tools Can Do
@@ -22,7 +22,7 @@ The full `/api/mcp` server exposes tools that can **read and research** workspac
 ## Business Contact Data Sources, Legal Basis & Opt-Out
 
 - **Data sources:** Public company websites and public web data (Exa search), customer-supplied lists/CRMs, and workspace-configured B2B enrichment providers (e.g., BetterContact).
-- **Legal basis:** Customer acts as controller relying on B2B legitimate interests (UK/EU GDPR Art. 6(1)(f) with LIA) or prior recipient consent where required (including prior opt-in consent for commercial Gmail sends per Privacy Policy §26.7); Algominds acts as processor and limited DNC/suppression controller.
+- **Legal basis:** Customer acts as controller relying on B2B legitimate interests (UK/EU GDPR Art. 6(1)(f) with LIA) or prior recipient consent where required (including prior opt-in consent for commercial Gmail sends per Privacy Policy §26.7); HeyAlgo acts as processor and limited DNC/suppression controller.
 - **Opt-out & removal:** Any listed person may object, opt out, or request erasure free of charge anytime by emailing `eddie@heyalgo.ai` (privacy) or `contact@heyalgo.ai`, or by replying to opt out (`list_dnc`, `add_dnc_entries`, `manage_phone_dnc`). Full policy: https://heyalgo.ai/privacy.
 
 ## Step 1: Add HeyAlgo to MCP Settings

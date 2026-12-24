@@ -230,12 +230,13 @@ const NOT_TOOLS = new Set([
 const TOOL_LIKE_NAME = /(?<![\w/.-])[a-z][a-z0-9]*(?:_[a-z0-9]+)+(?![\w/]|\.(?:json|py|md)\b)/g;
 const TOOL_COUNT = /\b(\d+)(\+?)[- ]tools?\b/g;
 
-// JSON keys are not prose, so blank them out and keep the line numbers.
+// JSON keys and the utm tags in links are not prose, so blank them out and keep the line numbers.
 const readLines = (rel) =>
   fs
     .readFileSync(path.join(ROOT, rel), "utf8")
     .split("\n")
-    .map((line) => (rel.endsWith(".json") ? line.replace(/^(\s*)"[^"]*"\s*:/, "$1") : line));
+    .map((line) => (rel.endsWith(".json") ? line.replace(/^(\s*)"[^"]*"\s*:/, "$1") : line))
+    .map((line) => line.replace(/(?<=[?&])utm_[a-z]+=[\w.-]*/g, ""));
 
 const pending = new Set();
 for (const rel of checkedDocs) {

@@ -1,10 +1,10 @@
 # HeyAlgo Plugin (Agent Plugins v1.0.0)
 
-Official Agent Plugins v1.0.0 package for **HeyAlgo by Algominds** (`ai.heyalgo/mcp`).
+Official Agent Plugins v1.0.0 package for **HeyAlgo** (`https://heyalgo.ai`, Official MCP Registry `ai.heyalgo/mcp`).
 
 ## What it includes
 
-- **Hosted Remote MCP Server** (`https://app.heyalgo.ai/api/mcp`, Streamable HTTP): OAuth 2.1 + PKCE with RFC 7591 Dynamic Client Registration (no static API keys required).
+- **Hosted Remote MCP Server** (`https://app.heyalgo.ai/api/mcp`, Streamable HTTP, 150+ tools): OAuth 2.1 + PKCE with RFC 7591 Dynamic Client Registration (no static API keys required) for finding B2B customers, buyers, and decision-makers, drafting outreach, and triaging replies.
 - **5 GTM Agent Skills**:
   - `find-buyers`: research in-market B2B buyers with dated public buying signals.
   - `first-buyer-pack`: 10-beat ICP discovery and buyer-fit calibration workflow.

@@ -50,7 +50,7 @@ Add the following entry inside `"mcpServers"` in Cline's `cline_mcp_settings.jso
 }
 ```
 
-> Use `"url": "https://app.heyalgo.ai/api/mcp"` for all 140+ tools, or `"url": "https://app.heyalgo.ai/api/mcp?profile=research"` for research and list building only.
+> Use `"url": "https://app.heyalgo.ai/api/mcp"` for all 150+ tools, or `"url": "https://app.heyalgo.ai/api/mcp?profile=research"` for research and list building only. Compare 33 B2B sales MCP servers at `https://heyalgo.ai/mcp/benchmark`.
 
 ### VS Code / GitHub Copilot (Official Marketplace)
 

@@ -167,6 +167,7 @@ HeyAlgo uses browser-based OAuth 2.1 with PKCE (`S256`) and RFC 7591 Dynamic Cli
 
 ## Example Prompts
 
+- *"Find me B2B customers in my target market with a dated buying signal from the last 45 days and show me one verified buyer in chat before saving anything"*
 - *"Research one in-market B2B buyer with a dated public trigger from the last 45 days and show me the proof in chat before saving anything"*
 - *"Find up to 10 Series A B2B buyers showing active hiring or funding signals, show the list for review, and wait for my OK before saving"*
 - *"Draft a plain-text email sequence with an opt-out footer in review mode and show me the preview via get_sequence without publishing"*
@@ -176,6 +177,7 @@ HeyAlgo uses browser-based OAuth 2.1 with PKCE (`S256`) and RFC 7591 Dynamic Cli
 
 - Website: https://heyalgo.ai
 - Hosted MCP Docs: https://heyalgo.ai/mcp
+- 2026 B2B Sales MCP Benchmark (33 Servers): https://heyalgo.ai/mcp/benchmark
 - Install Guide: https://heyalgo.ai/install
 - Walkthrough Video: https://heyalgo.ai/demos/heyalgo-mcp-walkthrough.mp4
 - App: https://app.heyalgo.ai
